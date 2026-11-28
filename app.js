@@ -18,8 +18,10 @@
 
   function renderCategories(){
     $('#sidebar-count').textContent = '/ ' + String(count('all')).padStart(2,'0');
+    const hidden = profiles[state.brand].hiddenCategories || [];
+    const categories = data.categories[state.brand].filter(([key]) => !hidden.includes(key));
     for (const [selector,isSide] of [['#category-nav',true],['#mobile-category-nav',false]]) {
-      $(selector).innerHTML = data.categories[state.brand].map(([key,title])=>`<button type="button" class="${key===state.category?'active':''}" data-cat="${esc(key)}" aria-pressed="${key===state.category}">${esc(title)} ${isSide?`<span class="nav-count">${String(count(key)).padStart(2,'0')}</span>`:''}</button>`).join('');
+      $(selector).innerHTML = categories.map(([key,title])=>`<button type="button" class="${key===state.category?'active':''}" data-cat="${esc(key)}" aria-pressed="${key===state.category}">${esc(title)} ${isSide?`<span class="nav-count">${String(count(key)).padStart(2,'0')}</span>`:''}</button>`).join('');
       $(selector).querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
         state.category=button.dataset.cat;
         document.querySelectorAll('#category-nav button, #mobile-category-nav button').forEach(filter=>{

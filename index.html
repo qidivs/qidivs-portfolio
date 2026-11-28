@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="styles.css?v=5"/>
+  <link rel="stylesheet" href="styles.css?v=6"/>
   <link rel="icon" type="image/png" href="assets/qds-logo.png"/>
 </head>
 <body class="mode-design">
@@ -38,7 +38,26 @@
     </header>
     <section class="intro" aria-labelledby="page-heading">
       <div class="intro-eyebrow"><span class="eyebrow-dot"></span><span id="intro-role">3D ARTIST / DIGITAL DESIGNER</span></div>
-      <div id="intro-brand" class="intro-brand"><span class="text-brand">qidivs<span>.</span></span><span class="art-title" hidden>qidi<span>.</span></span></div>
+      <div id="intro-brand" class="intro-brand">
+        <span class="text-brand">qidivs<span>.</span></span>
+        <span class="art-title" hidden>qidi<span>.</span></span>
+        <div class="hero-study" aria-hidden="true">
+          <canvas class="mesh-study" width="320" height="210"></canvas>
+          <svg class="ink-study" viewBox="0 0 320 210" fill="none" focusable="false">
+            <g class="ink-paper">
+              <!-- Broad, translucent washes under the continuous ink contour. -->
+              <path fill="#c0a5da" d="M68 143C72 114 91 71 120 52C141 39 157 50 142 72C119 106 86 118 68 143Z"/>
+              <path fill="#a3d4e1" d="M108 136C137 102 199 72 250 76C269 79 256 91 236 96C194 104 147 114 108 136Z"/>
+              <path fill="#e5a3c7" d="M104 150C127 123 162 111 181 115C199 121 164 137 142 145C122 152 98 166 90 176Z"/>
+              <g class="ink-contours" stroke-linecap="round" stroke-linejoin="round">
+                <path pathLength="1" stroke="#675282" stroke-width="1.8" d="M52 170C89 144 115 107 134 71C147 42 128 34 105 53C74 79 65 133 82 138C97 144 124 90 166 64C195 47 222 49 216 60C207 76 149 91 123 122C108 139 120 144 143 133C174 117 193 94 238 87C252 85 265 86 273 82"/>
+                <path pathLength="1" stroke="#9670ac" stroke-width="1.15" d="M51 177C74 158 88 130 95 108C105 80 122 58 136 53M96 161C120 138 147 117 169 113C193 109 199 117 183 128C163 143 127 148 112 161"/>
+                <path pathLength="1" stroke="#ac6994" stroke-width="1.6" d="M78 178C98 157 116 147 137 142C157 137 185 134 194 126"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
       <h1 id="page-heading">3D, анимация и дизайн</h1>
       <p class="intro-description" id="intro-description">Моделирование, анимация и дизайн.</p>
       <a href="#works" class="view-work">СМОТРЕТЬ РАБОТЫ <span aria-hidden="true">↘</span></a>
@@ -78,7 +97,8 @@
   <button type="button" aria-label="Закрыть увеличенное изображение" autofocus>✕</button>
   <img alt=""/>
 </dialog>
-<script src="content.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="content.js?v=6"></script>
+<script src="app.js?v=6"></script>
+<script src="hero-study.js?v=1"></script>
 </body>
 </html>
