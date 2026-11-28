@@ -131,6 +131,123 @@ window.QIDI_CONTENT = {
   },
   "projects": [
     {
+      "id": "orient-express",
+      "title": "Вагон восточного экспресса",
+      "brand": "qidivs",
+      "category": "3d",
+      "extra_categories": [],
+      "year": "2025",
+      "summary": "Интерьер вагона с сервированным столом при дневном и вечернем освещении.",
+      "cover_url": "assets/media/orient-express/cover.webp",
+      "media": [
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/01.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/02.webp",
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/03.webp",
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/04.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/05.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/06.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/07.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/08.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/09.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/10.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/11.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/12.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/13.webp",
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/14.webp",
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/15.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/16.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/17.webp",
+          "width": 1080,
+          "height": 1920
+        }
+      ],
+      "published": true,
+      "cover_width": 840,
+      "cover_height": 473
+    },
+    {
       "id": "avatar-env",
       "title": "Комнаты из Аватара",
       "brand": "qidivs",
@@ -262,156 +379,35 @@ window.QIDI_CONTENT = {
       "cover_height": 473
     },
     {
-      "id": "orient-express",
-      "title": "Вагон восточного экспресса",
+      "id": "stranger-room",
+      "title": "Анимация «Очень странные дела»",
       "brand": "qidivs",
-      "category": "3d",
-      "extra_categories": [],
-      "year": "2025",
-      "summary": "Интерьер вагона с сервированным столом при дневном и вечернем освещении.",
-      "cover_url": "assets/media/orient-express/cover.webp",
-      "media": [
-        {
-          "type": "image",
-          "url": "assets/media/orient-express/01.webp",
-          "width": 1920,
-          "height": 1080
-        },
-        {
-          "type": "image",
-          "url": "assets/media/orient-express/02.webp",
-          "width": 1080,
-          "height": 1920
-        },
-        {
-          "type": "image",
-          "url": "assets/media/orient-express/03.webp",
-          "width": 1080,
-          "height": 1920
-        },
-        {
-          "type": "image",
-          "url": "assets/media/orient-express/04.webp",
-          "width": 1920,
-          "height": 1080
-        },
-        {
-          "type": "image",
-          "url": "assets/media/orient-express/05.webp",
-          "width": 1920,
-          "height": 1080
-        },
-        {
-          "type": "image",
-          "url": "assets/media/orient-express/06.webp",
-          "width": 1920,
-          "height": 1080
-        },
-        {
-          "type": "image",
-          "url": "assets/media/orient-express/07.webp",
-          "width": 1920,
-          "height": 1080
-        },
-        {
-          "type": "image",
-          "url": "assets/media/orient-express/08.webp",
-          "width": 1920,
-          "height": 1080
-        },
-        {
-          "type": "image",
-          "url": "assets/media/orient-express/09.webp",
-          "width": 1920,
-          "height": 1080
-        },
-        {
-          "type": "image",
-          "url": "assets/media/orient-express/10.webp",
-          "width": 1920,
-          "height": 1080
-        },
-        {
-          "type": "image",
-          "url": "assets/media/orient-express/11.webp",
-          "width": 1920,
-          "height": 1080
-        },
-        {
-          "type": "image",
-          "url": "assets/media/orient-express/12.webp",
-          "width": 1920,
-          "height": 1080
-        },
-        {
-          "type": "image",
-          "url": "assets/media/orient-express/13.webp",
-          "width": 1080,
-          "height": 1920
-        },
-        {
-          "type": "image",
-          "url": "assets/media/orient-express/14.webp",
-          "width": 1080,
-          "height": 1920
-        },
-        {
-          "type": "image",
-          "url": "assets/media/orient-express/15.webp",
-          "width": 1920,
-          "height": 1080
-        },
-        {
-          "type": "image",
-          "url": "assets/media/orient-express/16.webp",
-          "width": 1920,
-          "height": 1080
-        },
-        {
-          "type": "image",
-          "url": "assets/media/orient-express/17.webp",
-          "width": 1080,
-          "height": 1920
-        }
+      "category": "animation",
+      "extra_categories": [
+        "3d"
       ],
-      "published": true,
-      "cover_width": 840,
-      "cover_height": 473
-    },
-    {
-      "id": "canister",
-      "title": "Канистра",
-      "brand": "qidivs",
-      "category": "3d",
-      "extra_categories": [],
-      "year": "2026",
-      "status": "",
+      "year": "",
+      "status": "В процессе",
       "tools": [],
-      "summary": "Четыре ракурса металлической канистры.",
+      "summary": "Три кадра комнаты с гирляндой и радиоприёмником.",
       "description": "",
-      "cover_url": "assets/media/canister/cover.webp",
+      "cover_url": "assets/media/stranger-room/cover.webp",
       "media": [
         {
           "type": "image",
-          "url": "assets/media/canister/01.webp",
+          "url": "assets/media/stranger-room/01.webp",
           "width": 1920,
           "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/canister/02.webp",
+          "url": "assets/media/stranger-room/02.webp",
           "width": 1920,
           "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/canister/03.webp",
-          "width": 1920,
-          "height": 1080
-        },
-        {
-          "type": "image",
-          "url": "assets/media/canister/04.webp",
+          "url": "assets/media/stranger-room/03.webp",
           "width": 1920,
           "height": 1080
         }
@@ -479,44 +475,6 @@ window.QIDI_CONTENT = {
       "cover_height": 473
     },
     {
-      "id": "stranger-room",
-      "title": "Анимация «Очень странные дела»",
-      "brand": "qidivs",
-      "category": "animation",
-      "extra_categories": [
-        "3d"
-      ],
-      "year": "",
-      "status": "В процессе",
-      "tools": [],
-      "summary": "Три кадра комнаты с гирляндой и радиоприёмником.",
-      "description": "",
-      "cover_url": "assets/media/stranger-room/cover.webp",
-      "media": [
-        {
-          "type": "image",
-          "url": "assets/media/stranger-room/01.webp",
-          "width": 1920,
-          "height": 1080
-        },
-        {
-          "type": "image",
-          "url": "assets/media/stranger-room/02.webp",
-          "width": 1920,
-          "height": 1080
-        },
-        {
-          "type": "image",
-          "url": "assets/media/stranger-room/03.webp",
-          "width": 1920,
-          "height": 1080
-        }
-      ],
-      "published": true,
-      "cover_width": 840,
-      "cover_height": 473
-    },
-    {
       "id": "lighthouse",
       "title": "Low-poly маяк",
       "brand": "qidivs",
@@ -547,23 +505,41 @@ window.QIDI_CONTENT = {
       "cover_height": 473
     },
     {
-      "id": "location",
-      "title": "2D-Локация",
-      "brand": "qidi",
-      "category": "illustration",
+      "id": "canister",
+      "title": "Канистра",
+      "brand": "qidivs",
+      "category": "3d",
       "extra_categories": [],
-      "year": "",
+      "year": "2026",
       "status": "",
       "tools": [],
-      "summary": "Вид из леса на горы.",
+      "summary": "Четыре ракурса металлической канистры.",
       "description": "",
-      "cover_url": "assets/media/location/cover.webp",
+      "cover_url": "assets/media/canister/cover.webp",
       "media": [
         {
           "type": "image",
-          "url": "assets/media/location/01.webp",
-          "width": 1280,
-          "height": 720
+          "url": "assets/media/canister/01.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "type": "image",
+          "url": "assets/media/canister/02.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "type": "image",
+          "url": "assets/media/canister/03.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "type": "image",
+          "url": "assets/media/canister/04.webp",
+          "width": 1920,
+          "height": 1080
         }
       ],
       "published": true,
@@ -595,6 +571,30 @@ window.QIDI_CONTENT = {
       "published": true,
       "cover_width": 594,
       "cover_height": 840
+    },
+    {
+      "id": "location",
+      "title": "2D-Локация",
+      "brand": "qidi",
+      "category": "illustration",
+      "extra_categories": [],
+      "year": "",
+      "status": "",
+      "tools": [],
+      "summary": "Вид из леса на горы.",
+      "description": "",
+      "cover_url": "assets/media/location/cover.webp",
+      "media": [
+        {
+          "type": "image",
+          "url": "assets/media/location/01.webp",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "published": true,
+      "cover_width": 840,
+      "cover_height": 473
     },
     {
       "id": "qidi-portrait",

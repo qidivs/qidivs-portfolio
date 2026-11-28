@@ -41,19 +41,41 @@
   }
   const cardSizes = new ResizeObserver(entries => sizeCards(entries.map(entry => entry.target)));
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function observeReveals(entries, observer) {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      if (!reducedMotion.matches) {
+        target.animate([{opacity: 0, transform: 'translateY(12px)'}, {opacity: 1, transform: 'none'}],
+          {duration: 360, easing: 'ease-out'});
+      }
+    }
+  }
+  const coverReveals = new IntersectionObserver(observeReveals);
+  const galleryReveals = new IntersectionObserver(observeReveals);
+
+  function projectMeta(p) {
+    const category = esc(categoryLabel(p.brand, p.category));
+    const year = p.year ? ' / ' + esc(p.year) : '';
+    const status = p.status ? ` <span class="project-status">${esc(p.status)}</span>` : '';
+    return category + year + status;
+  }
+
   function imageSize(width, height) {
     return width > 0 && height > 0 ? `width="${Number(width)}" height="${Number(height)}"` : '';
   }
 
   function renderProjects(){
     cardSizes.disconnect();
+    coverReveals.disconnect();
     const list=visible();
     $('#project-total').textContent=list.length+' '+(list.length===1?'ПРОЕКТ':list.length>=2&&list.length<=4?'ПРОЕКТА':'ПРОЕКТОВ');
     $('#projects-grid').innerHTML=list.length?list.map((p,i)=>{
       const img=safeURL(p.cover_url);
       const placeholder=`<div class="placeholder"><span>${state.brand==='qidivs'?'PROJECT / '+String(i+1).padStart(2,'0'):'ART / '+String(i+1).padStart(2,'0')}</span><strong>${esc((p.cover_title||p.title).replace(/\\n/g,'\n'))}</strong></div>`;
       const cover=img?`<img src="${esc(img)}" alt="${esc(p.title)}" ${imageSize(p.cover_width,p.cover_height)} loading="lazy" class="${/wordmark\.svg/.test(img)?'is-logo':''}"/><template>${placeholder}</template>`:placeholder;
-      return `<button type="button" class="project-card" data-id="${esc(p.id)}" aria-label="Открыть проект ${esc(p.title)}"><div class="project-cover" data-theme="${esc(p.cover_theme||'steel')}">${cover}</div><div class="project-title-row"><span class="project-title">${esc(p.title)}</span><span class="project-cta">↗</span></div>${data.showProjectDescriptions && p.summary ? `<p class="project-summary">${esc(p.summary)}</p>` : ''}<p class="project-meta">${esc(categoryLabel(state.brand,p.category))}${[p.year,p.status].filter(Boolean).map(value=>' / '+esc(value)).join('')}</p></button>`;
+      return `<button type="button" class="project-card" data-id="${esc(p.id)}" aria-label="Открыть проект ${esc(p.title)}"><div class="project-cover" data-theme="${esc(p.cover_theme||'steel')}">${cover}</div><div class="project-title-row"><span class="project-title">${esc(p.title)}</span><span class="project-cta">↗</span></div>${data.showProjectDescriptions && p.summary ? `<p class="project-summary">${esc(p.summary)}</p>` : ''}<p class="project-meta">${projectMeta(p)}</p></button>`;
     }).join(''):'<div class="empty-state">Здесь пока нет опубликованных работ.</div>';
     $('#projects-grid').querySelectorAll('.project-cover img').forEach(img=>{
       const showPlaceholder=()=>{
@@ -66,6 +88,7 @@
     sizeCards(cards);
     cards.forEach(card=>{
       cardSizes.observe(card);
+      coverReveals.observe(card.querySelector('.project-cover'));
       card.addEventListener('click',()=>openProject(card.dataset.id));
     });
   }
@@ -103,17 +126,30 @@
       if(mm)return `<figure><iframe src="https://www.youtube-nocookie.com/embed/${esc(mm[1])}" title="Видео проекта" allowfullscreen loading="lazy"></iframe>${cap}</figure>`;
     }
     const label = m.caption || `Изображение ${index + 1}`;
-    const portrait = m.height >= m.width && m.height > 0;
-    return `<figure class="${portrait ? 'portrait' : ''}"><button type="button" class="gallery-zoom" aria-label="Увеличить: ${esc(label)}"><img src="${esc(src)}" alt="${esc(label)}" ${imageSize(m.width,m.height)} loading="lazy"/></button>${cap}</figure>`;
+    return `<figure data-index="${index}"><button type="button" class="gallery-zoom" aria-label="Увеличить: ${esc(label)}"><img src="${esc(src)}" alt="${esc(label)}" ${imageSize(m.width,m.height)} loading="lazy"/></button>${cap}</figure>`;
   }
+  function orientation(width, height) {
+    if (width === height && width > 0) return 'square';
+    return height > width ? 'portrait' : 'landscape';
+  }
+
+  function galleryHTML(media) {
+    const groups = {landscape: [], portrait: [], square: []};
+    media.forEach((item, index) => groups[orientation(item.width, item.height)].push(mediaHTML(item, index)));
+    return Object.entries(groups).map(([shape, figures]) =>
+      `<div class="gallery-group" data-shape="${shape}">${figures.join('')}</div>`
+    ).join('');
+  }
+
   function openProject(id){
     const p=projects.find(x=>x.id===id&&x.published!==false);if(!p)return;
     if(p.brand!==state.brand)renderBrand(p.brand,false);
     $('#modal-brand').textContent='PROJECT DETAIL / '+(p.brand==='qidi'?'QIDI':'QIDIVS');
     let media=(p.media||[]).filter(m=>m&&m.url);
     if(!media.length&&p.cover_url)media=[{url:p.cover_url,type:'image'}];
-    $('#modal-content').innerHTML=`<article class="dialog-content"><div class="section-index">${esc(categoryLabel(p.brand,p.category))}${[p.year,p.status].filter(Boolean).map(value=>' / '+esc(value)).join('')}</div><h2 id="modal-title">${esc(p.title)}<span class="dot">.</span></h2>${data.showProjectDescriptions && p.summary ? `<p class="dialog-lead">${esc(p.summary)}</p>` : ''}${media.length?`<div class="dialog-gallery">${media.map(mediaHTML).join('')}</div>`:'<div class="dialog-empty">Изображения проекта можно добавить в папку assets/media и в content.js.</div>'}<div class="dialog-info">${data.showProjectDescriptions && p.description?`<div><h3>О ПРОЕКТЕ</h3><p>${esc(p.description)}</p></div>`:''}${p.tools?.length?`<div><h3>ИНСТРУМЕНТЫ</h3><div class="dialog-tags">${(p.tools||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:''}</div></article>`;
+    $('#modal-content').innerHTML=`<article class="dialog-content"><div class="section-index">${projectMeta(p)}</div><h2 id="modal-title">${esc(p.title)}<span class="dot">.</span></h2>${data.showProjectDescriptions && p.summary ? `<p class="dialog-lead">${esc(p.summary)}</p>` : ''}${media.length?`<div class="dialog-gallery">${galleryHTML(media)}</div>`:'<div class="dialog-empty">Изображения проекта можно добавить в папку assets/media и в content.js.</div>'}<div class="dialog-info">${data.showProjectDescriptions && p.description?`<div><h3>О ПРОЕКТЕ</h3><p>${esc(p.description)}</p></div>`:''}${p.tools?.length?`<div><h3>ИНСТРУМЕНТЫ</h3><div class="dialog-tags">${(p.tools||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:''}</div></article>`;
     $('#project-dialog').showModal();
+    $('#modal-content').querySelectorAll('figure').forEach(figure => galleryReveals.observe(figure));
     const u=new URL(location.href);u.searchParams.set('portfolio',p.brand);u.searchParams.set('project',p.id);history.replaceState(null,'',u.pathname+u.search+u.hash);
   }
   const viewer = $('#image-viewer');
@@ -121,7 +157,13 @@
   $('#modal-content').addEventListener('load', event => {
     const img = event.target;
     if (img.matches('.gallery-zoom img')) {
-      img.closest('figure').classList.toggle('portrait', img.naturalHeight >= img.naturalWidth);
+      const figure = img.closest('figure');
+      const shape = orientation(img.naturalWidth, img.naturalHeight);
+      if (figure.parentElement.dataset.shape !== shape) {
+        const group = $('#modal-content').querySelector(`[data-shape="${shape}"]`);
+        const next = Array.from(group.children).find(item => Number(item.dataset.index) > Number(figure.dataset.index));
+        group.insertBefore(figure, next || null);
+      }
     }
   }, true);
   $('#modal-content').addEventListener('click', event => {
@@ -143,6 +185,7 @@
   $('#project-dialog').addEventListener('click',e=>{if(e.target===$('#project-dialog'))closeProject()});
   $('#project-dialog').addEventListener('close',()=>{
     if($('#project-dialog').open)return;
+    galleryReveals.disconnect();
     $('#modal-content').replaceChildren();
     const u=new URL(location.href);
     u.searchParams.delete('project');
