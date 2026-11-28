@@ -32,14 +32,28 @@
       }));
     }
   }
+  const grid = $('#projects-grid');
+  function sizeCards(cards) {
+    const gap = parseFloat(getComputedStyle(grid).columnGap);
+    // The grid uses 1px rows so each card can reserve its own height and gutter.
+    const spans = cards.map(card => Math.ceil(card.getBoundingClientRect().height + gap));
+    cards.forEach((card, index) => { card.style.gridRowEnd = 'span ' + spans[index]; });
+  }
+  const cardSizes = new ResizeObserver(entries => sizeCards(entries.map(entry => entry.target)));
+
+  function imageSize(width, height) {
+    return width > 0 && height > 0 ? `width="${Number(width)}" height="${Number(height)}"` : '';
+  }
+
   function renderProjects(){
+    cardSizes.disconnect();
     const list=visible();
     $('#project-total').textContent=list.length+' '+(list.length===1?'ПРОЕКТ':list.length>=2&&list.length<=4?'ПРОЕКТА':'ПРОЕКТОВ');
     $('#projects-grid').innerHTML=list.length?list.map((p,i)=>{
       const img=safeURL(p.cover_url);
       const placeholder=`<div class="placeholder"><span>${state.brand==='qidivs'?'PROJECT / '+String(i+1).padStart(2,'0'):'ART / '+String(i+1).padStart(2,'0')}</span><strong>${esc((p.cover_title||p.title).replace(/\\n/g,'\n'))}</strong></div>`;
-      const cover=img?`<img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy" class="${/wordmark\.svg/.test(img)?'is-logo':''}"/><template>${placeholder}</template>`:placeholder;
-      return `<button type="button" class="project-card" data-id="${esc(p.id)}" aria-label="Открыть проект ${esc(p.title)}"><div class="project-cover" data-theme="${esc(p.cover_theme||'steel')}">${cover}<div class="cover-shade"></div></div><div class="project-title-row"><span class="project-title">${esc(p.title)}</span><span class="project-cta">↗</span></div><p class="project-summary">${esc(p.summary)}</p><p class="project-meta">${esc(categoryLabel(state.brand,p.category))}${[p.year,p.status].filter(Boolean).map(value=>' / '+esc(value)).join('')}</p></button>`;
+      const cover=img?`<img src="${esc(img)}" alt="${esc(p.title)}" ${imageSize(p.cover_width,p.cover_height)} loading="lazy" class="${/wordmark\.svg/.test(img)?'is-logo':''}"/><template>${placeholder}</template>`:placeholder;
+      return `<button type="button" class="project-card" data-id="${esc(p.id)}" aria-label="Открыть проект ${esc(p.title)}"><div class="project-cover" data-theme="${esc(p.cover_theme||'steel')}">${cover}</div><div class="project-title-row"><span class="project-title">${esc(p.title)}</span><span class="project-cta">↗</span></div>${data.showProjectDescriptions && p.summary ? `<p class="project-summary">${esc(p.summary)}</p>` : ''}<p class="project-meta">${esc(categoryLabel(state.brand,p.category))}${[p.year,p.status].filter(Boolean).map(value=>' / '+esc(value)).join('')}</p></button>`;
     }).join(''):'<div class="empty-state">Здесь пока нет опубликованных работ.</div>';
     $('#projects-grid').querySelectorAll('.project-cover img').forEach(img=>{
       const showPlaceholder=()=>{
@@ -48,7 +62,12 @@
       img.addEventListener('error',showPlaceholder,{once:true});
       if(img.complete && !img.naturalWidth) showPlaceholder();
     });
-    $('#projects-grid').querySelectorAll('.project-card').forEach(card=>card.addEventListener('click',()=>openProject(card.dataset.id)));
+    const cards = Array.from(grid.querySelectorAll('.project-card'));
+    sizeCards(cards);
+    cards.forEach(card=>{
+      cardSizes.observe(card);
+      card.addEventListener('click',()=>openProject(card.dataset.id));
+    });
   }
   function renderAbout(){
     const p=profiles[state.brand];
@@ -68,13 +87,14 @@
     $('#topbar-eyebrow').textContent=profiles[brand].kicker;
     $('#page-heading').textContent=profiles[brand].tagline;
     $('#intro-description').textContent=profiles[brand].description;
-    $('#intro-brand').innerHTML=brand==='qidivs'?'<img class="qds-hero" src="assets/qds-hero.png" alt="qds." width="375" height="186"/>':'<span class="art-title">qidi<span>.</span></span>';
+    $('#intro-brand .qds-wordmark').hidden = brand !== 'qidivs';
+    $('#intro-brand .art-title').hidden = brand !== 'qidi';
     document.querySelectorAll('.switch-button').forEach(b=>{const active=b.dataset.portfolio===brand;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));});
     renderCategories();renderProjects();renderAbout();
     // URL changes make the portfolio mode shareable and work on refresh
     if(resetHash){ const u=new URL(location.href);u.searchParams.set('portfolio',brand);history.replaceState(null,'',u.pathname+u.search+u.hash); }
   }
-  function mediaHTML(m){
+  function mediaHTML(m, index){
     const src=safeURL(m.url);if(!src)return '';
     const cap=m.caption?`<p class="media-caption">${esc(m.caption)}</p>`:'';
     if(m.type==='video'||/\.(mp4|webm)(\?.*)?$/i.test(src))return `<figure><video src="${esc(src)}" controls preload="metadata" playsinline></video>${cap}</figure>`;
@@ -82,7 +102,9 @@
       const mm=src.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([\w-]{11})/);
       if(mm)return `<figure><iframe src="https://www.youtube-nocookie.com/embed/${esc(mm[1])}" title="Видео проекта" allowfullscreen loading="lazy"></iframe>${cap}</figure>`;
     }
-    return `<figure><img src="${esc(src)}" alt="${esc(m.caption||'Иллюстрация или рендер проекта')}" loading="lazy"/>${cap}</figure>`;
+    const label = m.caption || `Изображение ${index + 1}`;
+    const portrait = m.height >= m.width && m.height > 0;
+    return `<figure class="${portrait ? 'portrait' : ''}"><button type="button" class="gallery-zoom" aria-label="Увеличить: ${esc(label)}"><img src="${esc(src)}" alt="${esc(label)}" ${imageSize(m.width,m.height)} loading="lazy"/></button>${cap}</figure>`;
   }
   function openProject(id){
     const p=projects.find(x=>x.id===id&&x.published!==false);if(!p)return;
@@ -90,10 +112,32 @@
     $('#modal-brand').textContent='PROJECT DETAIL / '+(p.brand==='qidi'?'QIDI':'QIDIVS');
     let media=(p.media||[]).filter(m=>m&&m.url);
     if(!media.length&&p.cover_url)media=[{url:p.cover_url,type:'image'}];
-    $('#modal-content').innerHTML=`<article class="dialog-content"><div class="section-index">${esc(categoryLabel(p.brand,p.category))}${[p.year,p.status].filter(Boolean).map(value=>' / '+esc(value)).join('')}</div><h2 id="modal-title">${esc(p.title)}<span class="dot">.</span></h2><p class="dialog-lead">${esc(p.summary)}</p>${media.length?`<div class="dialog-gallery">${media.map(mediaHTML).join('')}</div>`:'<div class="dialog-empty">Изображения проекта можно добавить в папку assets/media и в content.js.</div>'}<div class="dialog-info">${p.description?`<div><h3>О ПРОЕКТЕ</h3><p>${esc(p.description)}</p></div>`:''}${p.tools?.length?`<div><h3>ИНСТРУМЕНТЫ</h3><div class="dialog-tags">${(p.tools||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:''}</div></article>`;
+    $('#modal-content').innerHTML=`<article class="dialog-content"><div class="section-index">${esc(categoryLabel(p.brand,p.category))}${[p.year,p.status].filter(Boolean).map(value=>' / '+esc(value)).join('')}</div><h2 id="modal-title">${esc(p.title)}<span class="dot">.</span></h2>${data.showProjectDescriptions && p.summary ? `<p class="dialog-lead">${esc(p.summary)}</p>` : ''}${media.length?`<div class="dialog-gallery">${media.map(mediaHTML).join('')}</div>`:'<div class="dialog-empty">Изображения проекта можно добавить в папку assets/media и в content.js.</div>'}<div class="dialog-info">${data.showProjectDescriptions && p.description?`<div><h3>О ПРОЕКТЕ</h3><p>${esc(p.description)}</p></div>`:''}${p.tools?.length?`<div><h3>ИНСТРУМЕНТЫ</h3><div class="dialog-tags">${(p.tools||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:''}</div></article>`;
     $('#project-dialog').showModal();
     const u=new URL(location.href);u.searchParams.set('portfolio',p.brand);u.searchParams.set('project',p.id);history.replaceState(null,'',u.pathname+u.search+u.hash);
   }
+  const viewer = $('#image-viewer');
+  const viewerImage = viewer.querySelector('img');
+  $('#modal-content').addEventListener('load', event => {
+    const img = event.target;
+    if (img.matches('.gallery-zoom img')) {
+      img.closest('figure').classList.toggle('portrait', img.naturalHeight >= img.naturalWidth);
+    }
+  }, true);
+  $('#modal-content').addEventListener('click', event => {
+    const button = event.target.closest('.gallery-zoom');
+    if (!button) return;
+    const img = button.querySelector('img');
+    viewerImage.src = img.currentSrc || img.src;
+    viewerImage.alt = img.alt;
+    viewer.showModal();
+  });
+  viewer.querySelector('button').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => viewerImage.removeAttribute('src'));
+
   function closeProject(){ $('#project-dialog').close(); }
   $('#dialog-close').addEventListener('click',closeProject);
   $('#project-dialog').addEventListener('click',e=>{if(e.target===$('#project-dialog'))closeProject()});
