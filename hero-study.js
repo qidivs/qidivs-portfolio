@@ -4,17 +4,16 @@
   const canvas = study.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const cols = 32, rows = 12;
+  const cols = 40, rows = 16;
   const tau = Math.PI * 2;
   const vertices = [];
   const edges = [];
   for (let col = 0; col < cols; col++) {
     const u = tau * col / cols;
-    const radius = 58 + 6 * Math.cos(3 * u);
     for (let row = 0; row < rows; row++) {
       const v = tau * row / rows;
-      const rim = radius + 22 * Math.cos(v);
-      vertices.push([rim * Math.cos(u), rim * Math.sin(u), 20 * Math.sin(v) + 10 * Math.sin(2 * u)]);
+      const rim = 64 + 29 * Math.cos(v);
+      vertices.push([rim * Math.cos(u), rim * Math.sin(u), 29 * Math.sin(v)]);
       const index = col * rows + row;
       edges.push([index, ((col + 1) % cols) * rows + row, row === 2]);
       edges.push([index, col * rows + (row + 1) % rows, col === 8]);
@@ -32,15 +31,18 @@
       canvas.width = width;
       canvas.height = height;
     }
-    ctx.setTransform(width / 320, 0, 0, height / 210, 0, 0);
-    ctx.clearRect(0, 0, 320, 210);
-    const a = phase + tiltX, b = .84 + tiltY;
+    ctx.setTransform(width / 320, 0, 0, height / 260, 0, 0);
+    ctx.clearRect(0, 0, 320, 260);
+    const a = phase + tiltX, b = .69 + tiltY;
     const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
     const points = vertices.map(([x,y,z]) => {
       const axis = x * sa + y * ca;
       const depth = axis * sb + z * cb;
-      const lens = 1.33 * 450 / (450 - depth);
-      return [158 + (x * ca - y * sa) * lens, 104 + (axis * cb - z * sb) * lens, depth];
+      const lens = 1.52 * 450 / (450 - depth);
+      const px = (x * ca - y * sa) * lens;
+      const py = (axis * cb - z * sb) * lens;
+      // Tilt the circular silhouette diagonally in the image plane.
+      return [160 + px * .94 - py * .342, 124 + px * .342 + py * .94, depth];
     });
     // Far edges recede, as in an editor's wireframe viewport.
     edges.sort((a,b) => (points[a[0]][2] + points[a[1]][2]) - (points[b[0]][2] + points[b[1]][2]));
