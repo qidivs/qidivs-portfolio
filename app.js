@@ -21,7 +21,13 @@
     for (const [selector,isSide] of [['#category-nav',true],['#mobile-category-nav',false]]) {
       $(selector).innerHTML = data.categories[state.brand].map(([key,title])=>`<button type="button" class="${key===state.category?'active':''}" data-cat="${esc(key)}" aria-pressed="${key===state.category}">${esc(title)} ${isSide?`<span class="nav-count">${String(count(key)).padStart(2,'0')}</span>`:''}</button>`).join('');
       $(selector).querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
-        state.category=button.dataset.cat;renderCategories();renderProjects();
+        state.category=button.dataset.cat;
+        document.querySelectorAll('#category-nav button, #mobile-category-nav button').forEach(filter=>{
+          const active=filter.dataset.cat===state.category;
+          filter.classList.toggle('active',active);
+          filter.setAttribute('aria-pressed',String(active));
+        });
+        renderProjects();
         if(window.innerWidth<=680)$('#works').scrollIntoView({behavior:'smooth'});
       }));
     }
@@ -31,9 +37,17 @@
     $('#project-total').textContent=list.length+' '+(list.length===1?'ПРОЕКТ':list.length>=2&&list.length<=4?'ПРОЕКТА':'ПРОЕКТОВ');
     $('#projects-grid').innerHTML=list.length?list.map((p,i)=>{
       const img=safeURL(p.cover_url);
-      const cover=img?`<img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy" class="${/wordmark\.svg/.test(img)?'is-logo':''}"/>`:`<div class="placeholder"><span>${state.brand==='qidivs'?'PROJECT / '+String(i+1).padStart(2,'0'):'ART / '+String(i+1).padStart(2,'0')}</span><strong>${esc((p.cover_title||p.title).replace(/\\n/g,'\n'))}</strong></div>`;
-      return `<button type="button" class="project-card" data-id="${esc(p.id)}" aria-label="Открыть проект ${esc(p.title)}"><div class="project-cover" data-theme="${esc(p.cover_theme||'steel')}">${cover}<div class="cover-shade"></div></div><div class="project-title-row"><span class="project-title">${esc(p.title)}</span><span class="project-cta">↗</span></div><p class="project-summary">${esc(p.summary)}</p><p class="project-meta">${esc(categoryLabel(state.brand,p.category))}${p.year?' / '+esc(p.year):''}</p></button>`;
-    }).join(''):'<div class="empty-state">Здесь пока нет опубликованных работ. Можно добавить их в content.js.</div>';
+      const placeholder=`<div class="placeholder"><span>${state.brand==='qidivs'?'PROJECT / '+String(i+1).padStart(2,'0'):'ART / '+String(i+1).padStart(2,'0')}</span><strong>${esc((p.cover_title||p.title).replace(/\\n/g,'\n'))}</strong></div>`;
+      const cover=img?`<img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy" class="${/wordmark\.svg/.test(img)?'is-logo':''}"/><template>${placeholder}</template>`:placeholder;
+      return `<button type="button" class="project-card" data-id="${esc(p.id)}" aria-label="Открыть проект ${esc(p.title)}"><div class="project-cover" data-theme="${esc(p.cover_theme||'steel')}">${cover}<div class="cover-shade"></div></div><div class="project-title-row"><span class="project-title">${esc(p.title)}</span><span class="project-cta">↗</span></div><p class="project-summary">${esc(p.summary)}</p><p class="project-meta">${esc(categoryLabel(state.brand,p.category))}${[p.year,p.status].filter(Boolean).map(value=>' / '+esc(value)).join('')}</p></button>`;
+    }).join(''):'<div class="empty-state">Здесь пока нет опубликованных работ.</div>';
+    $('#projects-grid').querySelectorAll('.project-cover img').forEach(img=>{
+      const showPlaceholder=()=>{
+        if(img.isConnected) img.replaceWith(img.nextElementSibling.content);
+      };
+      img.addEventListener('error',showPlaceholder,{once:true});
+      if(img.complete && !img.naturalWidth) showPlaceholder();
+    });
     $('#projects-grid').querySelectorAll('.project-card').forEach(card=>card.addEventListener('click',()=>openProject(card.dataset.id)));
   }
   function renderAbout(){
@@ -54,7 +68,7 @@
     $('#topbar-eyebrow').textContent=profiles[brand].kicker;
     $('#page-heading').textContent=profiles[brand].tagline;
     $('#intro-description').textContent=profiles[brand].description;
-    $('#intro-brand').innerHTML=brand==='qidivs'?'<span class="text-brand">qidivs<span>.</span></span>':'<span class="art-title">qidi<span>.</span></span>';
+    $('#intro-brand').innerHTML=brand==='qidivs'?'<img class="qds-hero" src="assets/qds-hero.png" alt="qds." width="375" height="186"/>':'<span class="art-title">qidi<span>.</span></span>';
     document.querySelectorAll('.switch-button').forEach(b=>{const active=b.dataset.portfolio===brand;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));});
     renderCategories();renderProjects();renderAbout();
     // URL changes make the portfolio mode shareable and work on refresh
@@ -76,24 +90,22 @@
     $('#modal-brand').textContent='PROJECT DETAIL / '+(p.brand==='qidi'?'QIDI':'QIDIVS');
     let media=(p.media||[]).filter(m=>m&&m.url);
     if(!media.length&&p.cover_url)media=[{url:p.cover_url,type:'image'}];
-    $('#modal-content').innerHTML=`<article class="dialog-content"><div class="section-index">${esc(categoryLabel(p.brand,p.category))}${p.year?' / '+esc(p.year):''}</div><h2 id="modal-title">${esc(p.title)}<span class="dot">.</span></h2><p class="dialog-lead">${esc(p.summary)}</p>${media.length?`<div class="dialog-gallery">${media.map(mediaHTML).join('')}</div>`:'<div class="dialog-empty">Изображения проекта можно добавить в папку assets/media и в content.js.</div>'}<div class="dialog-info"><div><h3>О ПРОЕКТЕ</h3><p>${esc(p.description||p.summary)}</p></div><div><h3>ИНСТРУМЕНТЫ</h3><div class="dialog-tags">${(p.tools||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></div></article>`;
+    $('#modal-content').innerHTML=`<article class="dialog-content"><div class="section-index">${esc(categoryLabel(p.brand,p.category))}${[p.year,p.status].filter(Boolean).map(value=>' / '+esc(value)).join('')}</div><h2 id="modal-title">${esc(p.title)}<span class="dot">.</span></h2><p class="dialog-lead">${esc(p.summary)}</p>${media.length?`<div class="dialog-gallery">${media.map(mediaHTML).join('')}</div>`:'<div class="dialog-empty">Изображения проекта можно добавить в папку assets/media и в content.js.</div>'}<div class="dialog-info">${p.description?`<div><h3>О ПРОЕКТЕ</h3><p>${esc(p.description)}</p></div>`:''}${p.tools?.length?`<div><h3>ИНСТРУМЕНТЫ</h3><div class="dialog-tags">${(p.tools||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:''}</div></article>`;
     $('#project-dialog').showModal();
     const u=new URL(location.href);u.searchParams.set('portfolio',p.brand);u.searchParams.set('project',p.id);history.replaceState(null,'',u.pathname+u.search+u.hash);
   }
-  function closeProject(){if($('#project-dialog').open)$('#project-dialog').close();const u=new URL(location.href);u.searchParams.delete('project');history.replaceState(null,'',u.pathname+u.search+u.hash);}
+  function closeProject(){ $('#project-dialog').close(); }
   $('#dialog-close').addEventListener('click',closeProject);
   $('#project-dialog').addEventListener('click',e=>{if(e.target===$('#project-dialog'))closeProject()});
-  $('#project-dialog').addEventListener('close',()=>{const u=new URL(location.href);if(u.searchParams.has('project')){u.searchParams.delete('project');history.replaceState(null,'',u.pathname+u.search+u.hash)}});
+  $('#project-dialog').addEventListener('close',()=>{
+    if($('#project-dialog').open)return;
+    $('#modal-content').replaceChildren();
+    const u=new URL(location.href);
+    u.searchParams.delete('project');
+    history.replaceState(null,'',u.pathname+u.search+u.hash);
+  });
   document.querySelectorAll('.switch-button').forEach(button=>button.addEventListener('click',()=>renderBrand(button.dataset.portfolio)));
   $('#sidebar-year').textContent=new Date().getFullYear();
-  if(location.protocol!=='file:') $('#form-next').value=new URL('thanks.html',location.href).href;
-  else $('#form-next').disabled=true;
-  $('#contact-form').addEventListener('submit',e=>{
-    if(location.protocol==='file:'){
-      e.preventDefault();
-      alert('Для отправки письма через форму сначала опубликуй сайт на GitHub Pages. Пока можно написать напрямую на qidi.partner@bk.ru.');
-    }
-  });
   const params=new URLSearchParams(location.search);
   renderBrand(params.get('portfolio')==='qidi'?'qidi':'qidivs',false);
   if(params.get('project'))openProject(params.get('project'));

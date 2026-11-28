@@ -6,11 +6,15 @@ window.QIDI_CONTENT = {
       "brand": "qidivs",
       "title": "QIDIVS",
       "subtitle": "Digital designer / 2D & 3D artist",
-      "bio": "Занимаюсь 3D-моделированием, анимацией и цифровым дизайном. Учусь на дизайнера в Университете ИТМО. Работаю с окружением, визуализацией, интерактивными сценами и командными проектами.",
+      "bio": "Занимаюсь 3D-моделированием, анимацией и цифровым дизайном. Работаю с окружением, визуализацией, интерактивными сценами и командными проектами.",
       "socials": [
         {
           "label": "Email",
           "url": "mailto:qidi.partner@bk.ru"
+        },
+        {
+          "label": "Telegram",
+          "url": "https://t.me/qidivs"
         }
       ],
       "label": "3D ARTIST / DIGITAL DESIGNER",
@@ -23,14 +27,15 @@ window.QIDI_CONTENT = {
         "Figma",
         "Photoshop",
         "Illustrator",
-        "Procreate"
+        "Procreate",
+        "Substance 3D Painter"
       ]
     },
     "qidi": {
       "brand": "qidi",
       "title": "qqqiiidddiii",
       "subtitle": "Digital illustration / character art",
-      "bio": "Занимаюсь цифровой живописью, иллюстрацией, концепт-артом и 3D. Веду YouTube-канал QIDI, где делюсь процессом рисования, творческими проектами и размышлениями об искусстве.",
+      "bio": "Занимаюсь иллюстрацией, концепт-артами, 3D и веду свой YouTube-канал QIDI, где можно посмотреть различный художественный контент, а также увидеть коллаборации с другими художниками!",
       "socials": [
         {
           "label": "Telegram",
@@ -38,19 +43,15 @@ window.QIDI_CONTENT = {
         },
         {
           "label": "ВКонтакте",
-          "url": "https://vk.com/qidiiii"
+          "url": "https://vk.com/qidiii"
         },
         {
           "label": "YouTube",
-          "url": ""
+          "url": "https://www.youtube.com/@qqqiiidddiii"
         },
         {
           "label": "Boosty",
-          "url": ""
-        },
-        {
-          "label": "Instagram",
-          "url": ""
+          "url": "https://boosty.to/qqqiiidddiii"
         }
       ],
       "label": "DIGITAL ARTIST / ILLUSTRATOR",
@@ -104,112 +105,431 @@ window.QIDI_CONTENT = {
       ],
       [
         "illustration",
-        "Полноценные работы"
+        "Полноценные иллюстрации"
       ],
       [
         "characters",
         "Персонажи"
       ],
       [
-        "sketches",
-        "Скетчи"
+        "portraits",
+        "Портреты"
       ],
       [
         "concept",
         "Концепт-арт"
+      ],
+      [
+        "animation",
+        "Анимация"
+      ],
+      [
+        "lookbook",
+        "Lookbook"
+      ],
+      [
+        "sketches",
+        "Скетчи"
       ]
     ]
   },
   "projects": [
     {
       "id": "avatar-env",
+      "title": "Комнаты из Аватара",
       "brand": "qidivs",
       "category": "large",
       "extra_categories": [
         "3d"
       ],
-      "title": "Avatar · 3D Environment",
       "year": "2026",
-      "summary": "Командное воссоздание пространств из фильма: интерьер, капсульная и проход.",
-      "description": "Учебный командный проект. Работа с референсами, блокингом, моделированием, материалами и финальными рендерами. В проекте отвечала за элементы основной и капсульной комнат, проход и отдельные предметы интерьера.",
-      "tools": [
-        "Blender",
-        "Cycles"
+      "summary": "Общие виды комнат, капсул и рабочих мест, а также детали интерьера.",
+      "cover_url": "assets/media/avatar-env/cover.webp",
+      "media": [
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/01.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/02.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/03.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/04.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/05.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/06.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/07.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/08.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/09.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/10.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/11.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/12.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/13.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/14.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/15.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/16.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/17.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/18.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/19.webp"
+        }
       ],
-      "cover_url": "",
-      "media": [],
-      "published": true,
-      "cover_theme": "ocean",
-      "cover_title": "AVATAR"
+      "published": true
     },
     {
-      "id": "stranger-room",
+      "id": "orient-express",
+      "title": "Вагон восточного экспресса",
       "brand": "qidivs",
-      "category": "animation",
-      "extra_categories": [
-        "3d"
+      "category": "3d",
+      "extra_categories": [],
+      "year": "2025",
+      "summary": "Интерьер вагона с сервированным столом при дневном и вечернем освещении.",
+      "cover_url": "assets/media/orient-express/cover.webp",
+      "media": [
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/01.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/02.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/03.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/04.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/05.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/06.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/07.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/08.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/09.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/10.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/11.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/12.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/13.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/14.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/15.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/16.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/17.webp"
+        }
       ],
-      "title": "Upside Down · Room",
-      "year": "2026",
-      "summary": "Анимация сборки комнаты с атмосферой «Очень странных дел».",
-      "description": "Учебный проект: анимация появления окружения, мебели, портала, материалов и частиц в Blender. Ключевое внимание — сценографии и последовательности сборки.",
-      "tools": [
-        "Blender",
-        "Eevee"
-      ],
-      "cover_url": "",
-      "media": [],
-      "published": true,
-      "cover_theme": "crimson",
-      "cover_title": "UPSIDE\\nDOWN"
+      "published": true
     },
     {
-      "id": "unity-room",
+      "id": "canister",
+      "title": "Канистра",
+      "brand": "qidivs",
+      "category": "3d",
+      "extra_categories": [],
+      "year": "2026",
+      "status": "",
+      "tools": [],
+      "summary": "Четыре ракурса металлической канистры.",
+      "description": "",
+      "cover_url": "assets/media/canister/cover.webp",
+      "media": [
+        {
+          "type": "image",
+          "url": "assets/media/canister/01.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/canister/02.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/canister/03.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/canister/04.webp"
+        }
+      ],
+      "published": true
+    },
+    {
+      "id": "lighthouse",
+      "title": "Low-poly маяк",
+      "brand": "qidivs",
+      "category": "3d",
+      "extra_categories": [],
+      "year": "2025",
+      "status": "",
+      "tools": [],
+      "summary": "Маяк на скалистом острове в двух ракурсах.",
+      "description": "",
+      "cover_url": "assets/media/lighthouse/cover.webp",
+      "media": [
+        {
+          "type": "image",
+          "url": "assets/media/lighthouse/01.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/lighthouse/02.webp"
+        }
+      ],
+      "published": true
+    },
+    {
+      "id": "old-factory",
+      "title": "Старый завод",
       "brand": "qidivs",
       "category": "engines",
       "extra_categories": [
         "3d"
       ],
-      "title": "Room · Interactive Scene",
-      "year": "2026",
-      "summary": "Игровая сцена с интерактивными предметами, NPC, освещением и звуком.",
-      "description": "Учебная интерактивная сцена на Unity: перемещение от первого лица, взаимодействие с радио и освещением, персонаж и диалоговый интерфейс.",
-      "tools": [
-        "Unity",
-        "C#",
-        "Blender"
-      ],
-      "cover_url": "",
-      "media": [],
-      "published": true,
-      "cover_theme": "steel",
-      "cover_title": "ROOM /\\nUNITY"
-    },
-    {
-      "id": "qidi-portrait",
-      "brand": "qidi",
-      "category": "illustration",
-      "extra_categories": [
-        "characters"
-      ],
-      "title": "Purple · Digital Portrait",
       "year": "",
-      "summary": "Иллюстрация с выразительной палитрой и вниманием к портрету.",
-      "description": "Авторская цифровая иллюстрация с фиолетовыми волосами. Работа с цветом, характером и стилизованным рендером.",
+      "status": "В процессе",
       "tools": [
-        "Digital painting"
+        "Unity"
       ],
-      "cover_url": "assets/media/purple-portrait.webp",
+      "summary": "Стеллажи, коробки и стол с лампой в заводском помещении.",
+      "description": "",
+      "cover_url": "assets/media/old-factory/cover.webp",
       "media": [
         {
           "type": "image",
-          "url": "assets/media/purple-portrait.webp",
-          "caption": "Авторская иллюстрация"
+          "url": "assets/media/old-factory/01.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/old-factory/02.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/old-factory/03.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/old-factory/04.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/old-factory/05.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/old-factory/06.webp"
         }
       ],
-      "published": true,
-      "cover_theme": "lilac",
-      "cover_title": ""
+      "published": true
+    },
+    {
+      "id": "stranger-room",
+      "title": "Анимация «Очень странные дела»",
+      "brand": "qidivs",
+      "category": "animation",
+      "extra_categories": [
+        "3d"
+      ],
+      "year": "",
+      "status": "В процессе",
+      "tools": [],
+      "summary": "Три кадра комнаты с гирляндой и радиоприёмником.",
+      "description": "",
+      "cover_url": "assets/media/stranger-room/cover.webp",
+      "media": [
+        {
+          "type": "image",
+          "url": "assets/media/stranger-room/01.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/stranger-room/02.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/stranger-room/03.webp"
+        }
+      ],
+      "published": true
+    },
+    {
+      "id": "location",
+      "title": "2Д-локация",
+      "brand": "qidi",
+      "category": "illustration",
+      "extra_categories": [],
+      "year": "",
+      "status": "",
+      "tools": [],
+      "summary": "Вид из леса на горы.",
+      "description": "",
+      "cover_url": "assets/media/location/cover.webp",
+      "media": [
+        {
+          "type": "image",
+          "url": "assets/media/location/01.webp"
+        }
+      ],
+      "published": true
+    },
+    {
+      "id": "lookbook",
+      "title": "Lookbook",
+      "brand": "qidi",
+      "category": "lookbook",
+      "extra_categories": [
+        "characters"
+      ],
+      "year": "",
+      "status": "",
+      "tools": [],
+      "summary": "Образ персонажа и детали одежды.",
+      "description": "",
+      "cover_url": "assets/media/lookbook/cover.webp",
+      "media": [
+        {
+          "type": "image",
+          "url": "assets/media/lookbook/01.webp"
+        }
+      ],
+      "published": true
+    },
+    {
+      "id": "qidi-portrait",
+      "title": "Портреты",
+      "brand": "qidi",
+      "category": "portraits",
+      "extra_categories": [
+        "characters",
+        "illustration"
+      ],
+      "year": "",
+      "status": "",
+      "tools": [],
+      "summary": "Три цветных портрета.",
+      "description": "",
+      "cover_url": "assets/media/qidi-portrait/cover.webp",
+      "media": [
+        {
+          "type": "image",
+          "url": "assets/media/qidi-portrait/01.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/qidi-portrait/02.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/qidi-portrait/03.webp"
+        }
+      ],
+      "published": true
+    },
+    {
+      "id": "animated-portrait",
+      "title": "Портрет-анимация-2Д",
+      "brand": "qidi",
+      "category": "animation",
+      "extra_categories": [
+        "portraits"
+      ],
+      "year": "",
+      "status": "",
+      "tools": [],
+      "summary": "Анимированный портрет на голубом фоне.",
+      "description": "",
+      "cover_url": "assets/media/animated-portrait/cover.webp",
+      "media": [
+        {
+          "type": "video",
+          "url": "assets/media/animated-portrait/animation.mp4"
+        }
+      ],
+      "published": true
     }
   ]
 };
