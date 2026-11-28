@@ -28,7 +28,7 @@
           filter.setAttribute('aria-pressed',String(active));
         });
         renderProjects();
-        if(window.innerWidth<=680)$('#works').scrollIntoView({behavior:'smooth'});
+        if(window.innerWidth<=680)$('#works').scrollIntoView({behavior:reducedMotion.matches ? 'instant' : 'smooth'});
       }));
     }
   }
@@ -43,17 +43,21 @@
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   function observeReveals(entries, observer) {
+    let delay = 0;
     for (const {target, isIntersecting} of entries) {
       if (!isIntersecting) continue;
       observer.unobserve(target);
-      if (!reducedMotion.matches) {
-        target.animate([{opacity: 0, transform: 'translateY(12px)'}, {opacity: 1, transform: 'none'}],
-          {duration: 360, easing: 'ease-out'});
-      }
+      if (reducedMotion.matches) continue;
+      target.animate(
+        [{opacity: 0, transform: 'translateY(16px)'}, {opacity: 1, transform: 'none'}],
+        {duration: 520, delay, fill: 'backwards', easing: 'cubic-bezier(.22,1,.36,1)'}
+      );
+      delay = Math.min(delay + 65, 260);
     }
   }
-  const coverReveals = new IntersectionObserver(observeReveals);
+  const cardReveals = new IntersectionObserver(observeReveals);
   const galleryReveals = new IntersectionObserver(observeReveals);
+  const sectionReveals = new IntersectionObserver(observeReveals);
 
   function projectMeta(p) {
     const category = esc(categoryLabel(p.brand, p.category));
@@ -68,14 +72,14 @@
 
   function renderProjects(){
     cardSizes.disconnect();
-    coverReveals.disconnect();
+    cardReveals.disconnect();
     const list=visible();
     $('#project-total').textContent=list.length+' '+(list.length===1?'ПРОЕКТ':list.length>=2&&list.length<=4?'ПРОЕКТА':'ПРОЕКТОВ');
     $('#projects-grid').innerHTML=list.length?list.map((p,i)=>{
       const img=safeURL(p.cover_url);
       const placeholder=`<div class="placeholder"><span>${state.brand==='qidivs'?'PROJECT / '+String(i+1).padStart(2,'0'):'ART / '+String(i+1).padStart(2,'0')}</span><strong>${esc((p.cover_title||p.title).replace(/\\n/g,'\n'))}</strong></div>`;
       const cover=img?`<img src="${esc(img)}" alt="${esc(p.title)}" ${imageSize(p.cover_width,p.cover_height)} loading="lazy" class="${/wordmark\.svg/.test(img)?'is-logo':''}"/><template>${placeholder}</template>`:placeholder;
-      return `<button type="button" class="project-card" data-id="${esc(p.id)}" aria-label="Открыть проект ${esc(p.title)}"><div class="project-cover" data-theme="${esc(p.cover_theme||'steel')}">${cover}</div><div class="project-title-row"><span class="project-title">${esc(p.title)}</span><span class="project-cta">↗</span></div>${data.showProjectDescriptions && p.summary ? `<p class="project-summary">${esc(p.summary)}</p>` : ''}<p class="project-meta">${projectMeta(p)}</p></button>`;
+      return `<button type="button" class="project-card" data-id="${esc(p.id)}" aria-label="Открыть проект ${esc(p.title)}"><div class="project-cover" data-theme="${esc(p.cover_theme||'steel')}">${cover}</div><div class="project-title-row"><span class="project-title">${esc(p.title)}</span><span class="project-cta">↗</span></div>${profiles[p.brand].showProjectDescriptions && p.summary ? `<p class="project-summary">${esc(p.summary)}</p>` : ''}<p class="project-meta">${projectMeta(p)}</p></button>`;
     }).join(''):'<div class="empty-state">Здесь пока нет опубликованных работ.</div>';
     $('#projects-grid').querySelectorAll('.project-cover img').forEach(img=>{
       const showPlaceholder=()=>{
@@ -88,7 +92,7 @@
     sizeCards(cards);
     cards.forEach(card=>{
       cardSizes.observe(card);
-      coverReveals.observe(card.querySelector('.project-cover'));
+      cardReveals.observe(card);
       card.addEventListener('click',()=>openProject(card.dataset.id));
     });
   }
@@ -97,7 +101,7 @@
     $('#about-name').textContent=p.subtitle||p.label;
     $('#about-text').textContent=p.bio||'';
     $('#about-skills').innerHTML=(p.skills||[]).map(skill=>`<span>${esc(skill)}</span>`).join('');
-    $('#about-socials').innerHTML=(p.socials||[]).filter(s=>safeURL(s.url)).map(s=>`<a href="${esc(safeURL(s.url))}" ${/^https:/.test(s.url)?'target="_blank" rel="noopener noreferrer"':''}>${esc(s.label)} ↗</a>`).join('');
+    $('#about-socials').innerHTML=(p.socials||[]).filter(s=>safeURL(s.url)).map(s=>`<a href="${esc(safeURL(s.url))}" ${/^https:/.test(s.url)?'target="_blank" rel="noopener noreferrer"':''}>${esc(s.label)} <span aria-hidden="true">↗</span></a>`).join('');
   }
   function renderBrand(brand, resetHash=true){
     if(!profiles[brand])return;
@@ -114,6 +118,9 @@
     $('#intro-brand .art-title').hidden = brand !== 'qidi';
     document.querySelectorAll('.switch-button').forEach(b=>{const active=b.dataset.portfolio===brand;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));});
     renderCategories();renderProjects();renderAbout();
+    sectionReveals.disconnect();
+    document.querySelectorAll('.intro > *, .about-sticky > *, .section-heading, .contact > *')
+      .forEach(element => sectionReveals.observe(element));
     // URL changes make the portfolio mode shareable and work on refresh
     if(resetHash){ const u=new URL(location.href);u.searchParams.set('portfolio',brand);history.replaceState(null,'',u.pathname+u.search+u.hash); }
   }
@@ -147,9 +154,28 @@
     $('#modal-brand').textContent='PROJECT DETAIL / '+(p.brand==='qidi'?'QIDI':'QIDIVS');
     let media=(p.media||[]).filter(m=>m&&m.url);
     if(!media.length&&p.cover_url)media=[{url:p.cover_url,type:'image'}];
-    $('#modal-content').innerHTML=`<article class="dialog-content"><div class="section-index">${projectMeta(p)}</div><h2 id="modal-title">${esc(p.title)}<span class="dot">.</span></h2>${data.showProjectDescriptions && p.summary ? `<p class="dialog-lead">${esc(p.summary)}</p>` : ''}${media.length?`<div class="dialog-gallery">${galleryHTML(media)}</div>`:'<div class="dialog-empty">Изображения проекта можно добавить в папку assets/media и в content.js.</div>'}<div class="dialog-info">${data.showProjectDescriptions && p.description?`<div><h3>О ПРОЕКТЕ</h3><p>${esc(p.description)}</p></div>`:''}${p.tools?.length?`<div><h3>ИНСТРУМЕНТЫ</h3><div class="dialog-tags">${(p.tools||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:''}</div></article>`;
-    $('#project-dialog').showModal();
-    $('#modal-content').querySelectorAll('figure').forEach(figure => galleryReveals.observe(figure));
+    const showDetails = profiles[p.brand].showProjectDescriptions;
+    const tools = (p.tools || []).map(tool => `<span>${esc(tool)}</span>`).join('');
+    const details = showDetails ? `
+      <div class="dialog-info">
+        <div class="project-copy">
+          ${p.description ? `<section><h3>О проекте</h3><p>${esc(p.description)}</p></section>` : ''}
+          ${p.note ? `<p class="project-note">${esc(p.note)}</p>` : ''}
+          ${p.contribution ? `<section><h3>Мой вклад</h3><p>${esc(p.contribution)}</p></section>` : ''}
+        </div>
+        ${tools ? `<section><h3>Инструменты</h3><div class="dialog-tags">${tools}</div></section>` : ''}
+      </div>` : '';
+    $('#modal-content').innerHTML = `
+      <article class="dialog-content">
+        <div class="section-index">${projectMeta(p)}</div>
+        <h2 id="modal-title">${esc(p.title)}<span class="dot">.</span></h2>
+        ${details}
+        ${media.length ? `<div class="dialog-gallery">${galleryHTML(media)}</div>` : ''}
+      </article>`;
+    const dialog = $('#project-dialog');
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    dialog.querySelectorAll('#modal-title, .dialog-info, figure').forEach(el => galleryReveals.observe(el));
     const u=new URL(location.href);u.searchParams.set('portfolio',p.brand);u.searchParams.set('project',p.id);history.replaceState(null,'',u.pathname+u.search+u.hash);
   }
   const viewer = $('#image-viewer');
@@ -174,15 +200,25 @@
     viewerImage.alt = img.alt;
     viewer.showModal();
   });
-  viewer.querySelector('button').addEventListener('click', () => viewer.close());
-  viewer.addEventListener('click', event => {
-    if (event.target === viewer) viewer.close();
-  });
-  viewer.addEventListener('close', () => viewerImage.removeAttribute('src'));
-
-  function closeProject(){ $('#project-dialog').close(); }
-  $('#dialog-close').addEventListener('click',closeProject);
-  $('#project-dialog').addEventListener('click',e=>{if(e.target===$('#project-dialog'))closeProject()});
+  function enableDismiss(dialog, button) {
+    async function dismiss() {
+      if (!dialog.open || dialog.hasAttribute('data-closing')) return;
+      dialog.setAttribute('data-closing', '');
+      if (!reducedMotion.matches) {
+        const exit = dialog.animate([{opacity: 1}, {opacity: 0, transform: 'translateY(6px)'}],
+          {duration: 250, easing: 'ease-in'});
+        await exit.finished;
+      }
+      dialog.close();
+      dialog.removeAttribute('data-closing');
+    }
+    button.addEventListener('click', dismiss);
+    dialog.addEventListener('click', event => { if (event.target === dialog) dismiss(); });
+    dialog.addEventListener('cancel', event => { event.preventDefault(); dismiss(); });
+  }
+  enableDismiss(viewer, viewer.querySelector('button'));
+  enableDismiss($('#project-dialog'), $('#dialog-close'));
+  viewer.addEventListener('close', () => { if (!viewer.open) viewerImage.removeAttribute('src'); });
   $('#project-dialog').addEventListener('close',()=>{
     if($('#project-dialog').open)return;
     galleryReveals.disconnect();
