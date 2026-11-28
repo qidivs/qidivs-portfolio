@@ -33,19 +33,6 @@
 
 .dialog-gallery figure{margin:0;min-width:0}
 
-.qds-wordmark {
-  color: #faf9f6;
-  font: 850 clamp(6.5rem, 13vw, 11rem)/1 var(--font);
-  letter-spacing: -.075em;
-  transform: skewX(-8deg) scaleX(1.16);
-  transform-origin: left center;
-}
-.qds-wordmark i {
-  display: inline-block;
-  margin-inline: .015em .005em;
-  color: var(--accent);
-  font: italic 700 1.04em/1 Georgia, serif;
-}
 
 .projects-grid {
   display: grid;
@@ -61,7 +48,7 @@
   background: var(--card);
   border: 1px solid var(--border);
 }
-.project-cover img {width: 100%; height: auto; display: block}
+.project-cover img {display: block; width: 100%; height: auto; object-fit: contain}
 .project-cover:has(.placeholder) {aspect-ratio: 4/3}
 
 .dialog-gallery {

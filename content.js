@@ -548,7 +548,7 @@ window.QIDI_CONTENT = {
     },
     {
       "id": "location",
-      "title": "2Д-локация",
+      "title": "2D-Локация",
       "brand": "qidi",
       "category": "illustration",
       "extra_categories": [],
@@ -637,7 +637,7 @@ window.QIDI_CONTENT = {
     },
     {
       "id": "animated-portrait",
-      "title": "Портрет-анимация-2Д",
+      "title": "2D-Анимация",
       "brand": "qidi",
       "category": "animation",
       "extra_categories": [
@@ -648,16 +648,18 @@ window.QIDI_CONTENT = {
       "tools": [],
       "summary": "Анимированный портрет на голубом фоне.",
       "description": "",
-      "cover_url": "assets/media/animated-portrait/cover.webp",
+      "cover_url": "assets/media/animated-portrait/cover.gif",
       "media": [
         {
-          "type": "video",
-          "url": "assets/media/animated-portrait/animation.mp4"
+          "type": "image",
+          "url": "assets/media/animated-portrait/animation.gif",
+          "width": 1920,
+          "height": 1920
         }
       ],
       "published": true,
-      "cover_width": 840,
-      "cover_height": 840
+      "cover_width": 640,
+      "cover_height": 640
     }
   ],
   "showProjectDescriptions": false
