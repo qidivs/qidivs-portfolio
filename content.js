@@ -9,17 +9,13 @@ window.QIDI_CONTENT = {
       "bio": "Занимаюсь 3D-моделированием, анимацией и цифровым дизайном. Работаю с окружением, визуализацией, интерактивными сценами и командными проектами.",
       "socials": [
         {
-          "label": "Email",
-          "url": "mailto:qidi.partner@bk.ru"
-        },
-        {
           "label": "Telegram",
           "url": "https://t.me/qidivs"
         }
       ],
       "label": "3D ARTIST / DIGITAL DESIGNER",
       "kicker": "SELECTED DESIGN WORKS / 2024—2026",
-      "tagline": "3D, анимация и цифровой дизайн.",
+      "tagline": "3D, анимация и дизайн",
       "description": "3D-моделирование, анимация, визуализация и игровые проекты.",
       "skills": [
         "Blender",
@@ -148,82 +144,122 @@ window.QIDI_CONTENT = {
       "media": [
         {
           "type": "image",
-          "url": "assets/media/avatar-env/01.webp"
+          "url": "assets/media/avatar-env/01.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/02.webp"
+          "url": "assets/media/avatar-env/02.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/03.webp"
+          "url": "assets/media/avatar-env/03.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/04.webp"
+          "url": "assets/media/avatar-env/04.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/05.webp"
+          "url": "assets/media/avatar-env/05.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/06.webp"
+          "url": "assets/media/avatar-env/06.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/07.webp"
+          "url": "assets/media/avatar-env/07.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/08.webp"
+          "url": "assets/media/avatar-env/08.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/09.webp"
+          "url": "assets/media/avatar-env/09.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/10.webp"
+          "url": "assets/media/avatar-env/10.webp",
+          "width": 1080,
+          "height": 1920
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/11.webp"
+          "url": "assets/media/avatar-env/11.webp",
+          "width": 1080,
+          "height": 1920
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/12.webp"
+          "url": "assets/media/avatar-env/12.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/13.webp"
+          "url": "assets/media/avatar-env/13.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/14.webp"
+          "url": "assets/media/avatar-env/14.webp",
+          "width": 1080,
+          "height": 1920
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/15.webp"
+          "url": "assets/media/avatar-env/15.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/16.webp"
+          "url": "assets/media/avatar-env/16.webp",
+          "width": 1080,
+          "height": 1920
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/17.webp"
+          "url": "assets/media/avatar-env/17.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/18.webp"
+          "url": "assets/media/avatar-env/18.webp",
+          "width": 1080,
+          "height": 1920
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/19.webp"
+          "url": "assets/media/avatar-env/19.webp",
+          "width": 1080,
+          "height": 1920
         }
       ],
-      "published": true
+      "published": true,
+      "cover_width": 840,
+      "cover_height": 473
     },
     {
       "id": "orient-express",
@@ -237,74 +273,110 @@ window.QIDI_CONTENT = {
       "media": [
         {
           "type": "image",
-          "url": "assets/media/orient-express/01.webp"
+          "url": "assets/media/orient-express/01.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/orient-express/02.webp"
+          "url": "assets/media/orient-express/02.webp",
+          "width": 1080,
+          "height": 1920
         },
         {
           "type": "image",
-          "url": "assets/media/orient-express/03.webp"
+          "url": "assets/media/orient-express/03.webp",
+          "width": 1080,
+          "height": 1920
         },
         {
           "type": "image",
-          "url": "assets/media/orient-express/04.webp"
+          "url": "assets/media/orient-express/04.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/orient-express/05.webp"
+          "url": "assets/media/orient-express/05.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/orient-express/06.webp"
+          "url": "assets/media/orient-express/06.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/orient-express/07.webp"
+          "url": "assets/media/orient-express/07.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/orient-express/08.webp"
+          "url": "assets/media/orient-express/08.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/orient-express/09.webp"
+          "url": "assets/media/orient-express/09.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/orient-express/10.webp"
+          "url": "assets/media/orient-express/10.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/orient-express/11.webp"
+          "url": "assets/media/orient-express/11.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/orient-express/12.webp"
+          "url": "assets/media/orient-express/12.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/orient-express/13.webp"
+          "url": "assets/media/orient-express/13.webp",
+          "width": 1080,
+          "height": 1920
         },
         {
           "type": "image",
-          "url": "assets/media/orient-express/14.webp"
+          "url": "assets/media/orient-express/14.webp",
+          "width": 1080,
+          "height": 1920
         },
         {
           "type": "image",
-          "url": "assets/media/orient-express/15.webp"
+          "url": "assets/media/orient-express/15.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/orient-express/16.webp"
+          "url": "assets/media/orient-express/16.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/orient-express/17.webp"
+          "url": "assets/media/orient-express/17.webp",
+          "width": 1080,
+          "height": 1920
         }
       ],
-      "published": true
+      "published": true,
+      "cover_width": 840,
+      "cover_height": 473
     },
     {
       "id": "canister",
@@ -321,46 +393,32 @@ window.QIDI_CONTENT = {
       "media": [
         {
           "type": "image",
-          "url": "assets/media/canister/01.webp"
+          "url": "assets/media/canister/01.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/canister/02.webp"
+          "url": "assets/media/canister/02.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/canister/03.webp"
+          "url": "assets/media/canister/03.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/canister/04.webp"
+          "url": "assets/media/canister/04.webp",
+          "width": 1920,
+          "height": 1080
         }
       ],
-      "published": true
-    },
-    {
-      "id": "lighthouse",
-      "title": "Low-poly маяк",
-      "brand": "qidivs",
-      "category": "3d",
-      "extra_categories": [],
-      "year": "2025",
-      "status": "",
-      "tools": [],
-      "summary": "Маяк на скалистом острове в двух ракурсах.",
-      "description": "",
-      "cover_url": "assets/media/lighthouse/cover.webp",
-      "media": [
-        {
-          "type": "image",
-          "url": "assets/media/lighthouse/01.webp"
-        },
-        {
-          "type": "image",
-          "url": "assets/media/lighthouse/02.webp"
-        }
-      ],
-      "published": true
+      "published": true,
+      "cover_width": 840,
+      "cover_height": 473
     },
     {
       "id": "old-factory",
@@ -381,30 +439,44 @@ window.QIDI_CONTENT = {
       "media": [
         {
           "type": "image",
-          "url": "assets/media/old-factory/01.webp"
+          "url": "assets/media/old-factory/01.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/old-factory/02.webp"
+          "url": "assets/media/old-factory/02.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/old-factory/03.webp"
+          "url": "assets/media/old-factory/03.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/old-factory/04.webp"
+          "url": "assets/media/old-factory/04.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/old-factory/05.webp"
+          "url": "assets/media/old-factory/05.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/old-factory/06.webp"
+          "url": "assets/media/old-factory/06.webp",
+          "width": 1930,
+          "height": 1080
         }
       ],
-      "published": true
+      "published": true,
+      "cover_width": 840,
+      "cover_height": 473
     },
     {
       "id": "stranger-room",
@@ -423,18 +495,56 @@ window.QIDI_CONTENT = {
       "media": [
         {
           "type": "image",
-          "url": "assets/media/stranger-room/01.webp"
+          "url": "assets/media/stranger-room/01.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/stranger-room/02.webp"
+          "url": "assets/media/stranger-room/02.webp",
+          "width": 1920,
+          "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/stranger-room/03.webp"
+          "url": "assets/media/stranger-room/03.webp",
+          "width": 1920,
+          "height": 1080
         }
       ],
-      "published": true
+      "published": true,
+      "cover_width": 840,
+      "cover_height": 473
+    },
+    {
+      "id": "lighthouse",
+      "title": "Low-poly маяк",
+      "brand": "qidivs",
+      "category": "3d",
+      "extra_categories": [],
+      "year": "2025",
+      "status": "",
+      "tools": [],
+      "summary": "Маяк на скалистом острове в двух ракурсах.",
+      "description": "",
+      "cover_url": "assets/media/lighthouse/cover.webp",
+      "media": [
+        {
+          "type": "image",
+          "url": "assets/media/lighthouse/01.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "type": "image",
+          "url": "assets/media/lighthouse/02.webp",
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "published": true,
+      "cover_width": 840,
+      "cover_height": 473
     },
     {
       "id": "location",
@@ -451,10 +561,14 @@ window.QIDI_CONTENT = {
       "media": [
         {
           "type": "image",
-          "url": "assets/media/location/01.webp"
+          "url": "assets/media/location/01.webp",
+          "width": 1280,
+          "height": 720
         }
       ],
-      "published": true
+      "published": true,
+      "cover_width": 840,
+      "cover_height": 473
     },
     {
       "id": "lookbook",
@@ -473,10 +587,14 @@ window.QIDI_CONTENT = {
       "media": [
         {
           "type": "image",
-          "url": "assets/media/lookbook/01.webp"
+          "url": "assets/media/lookbook/01.webp",
+          "width": 1536,
+          "height": 2172
         }
       ],
-      "published": true
+      "published": true,
+      "cover_width": 594,
+      "cover_height": 840
     },
     {
       "id": "qidi-portrait",
@@ -496,18 +614,26 @@ window.QIDI_CONTENT = {
       "media": [
         {
           "type": "image",
-          "url": "assets/media/qidi-portrait/01.webp"
+          "url": "assets/media/qidi-portrait/01.webp",
+          "width": 905,
+          "height": 1280
         },
         {
           "type": "image",
-          "url": "assets/media/qidi-portrait/02.webp"
+          "url": "assets/media/qidi-portrait/02.webp",
+          "width": 2048,
+          "height": 2048
         },
         {
           "type": "image",
-          "url": "assets/media/qidi-portrait/03.webp"
+          "url": "assets/media/qidi-portrait/03.webp",
+          "width": 2048,
+          "height": 2048
         }
       ],
-      "published": true
+      "published": true,
+      "cover_width": 594,
+      "cover_height": 840
     },
     {
       "id": "animated-portrait",
@@ -529,7 +655,10 @@ window.QIDI_CONTENT = {
           "url": "assets/media/animated-portrait/animation.mp4"
         }
       ],
-      "published": true
+      "published": true,
+      "cover_width": 840,
+      "cover_height": 840
     }
-  ]
+  ],
+  "showProjectDescriptions": false
 };
