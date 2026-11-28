@@ -25,7 +25,8 @@ window.QIDI_CONTENT = {
         "Illustrator",
         "Procreate",
         "Substance 3D Painter"
-      ]
+      ],
+      "showProjectDescriptions": true
     },
     "qidi": {
       "brand": "qidi",
@@ -64,7 +65,8 @@ window.QIDI_CONTENT = {
         "Adobe Photoshop",
         "Adobe Illustrator",
         "Blender"
-      ]
+      ],
+      "showProjectDescriptions": false
     }
   },
   "categories": {
@@ -137,7 +139,7 @@ window.QIDI_CONTENT = {
       "category": "3d",
       "extra_categories": [],
       "year": "2025",
-      "summary": "Интерьер вагона с сервированным столом при дневном и вечернем освещении.",
+      "summary": "Воссоздание исторического интерьера Восточного экспресса в двух сценариях освещения — утреннем и вечернем.",
       "cover_url": "assets/media/orient-express/cover.webp",
       "media": [
         {
@@ -245,7 +247,14 @@ window.QIDI_CONTENT = {
       ],
       "published": true,
       "cover_width": 840,
-      "cover_height": 473
+      "cover_height": 473,
+      "description": "Реконструкция интерьера вагона на основе исторических референсов с проработкой пропорций, мебели, материалов и сервировки. Основная идея проекта — передача атмосферы одного пространства в разное время суток за счёт изменения освещения и деталей окружения.",
+      "note": "Модели цветов и еды заимствованы из открытой библиотеки Sketchfab.",
+      "tools": [
+        "Blender",
+        "Photoshop",
+        "Cycles"
+      ]
     },
     {
       "id": "avatar-env",
@@ -256,7 +265,7 @@ window.QIDI_CONTENT = {
         "3d"
       ],
       "year": "2026",
-      "summary": "Общие виды комнат, капсул и рабочих мест, а также детали интерьера.",
+      "summary": "Командный проект по воссозданию интерьеров из фильма «Аватар».",
       "cover_url": "assets/media/avatar-env/cover.webp",
       "media": [
         {
@@ -376,7 +385,13 @@ window.QIDI_CONTENT = {
       ],
       "published": true,
       "cover_width": 840,
-      "cover_height": 473
+      "cover_height": 473,
+      "description": "Реконструкция двух помещений и соединяющего их прохода на основе кадров из фильма. Работа включала анализ референсов, расчёт пропорций, блокинг, моделирование, разработку материалов и финальную визуализацию.",
+      "contribution": "Моделирование основной и капсульной комнат, прохода, двери, люстры и стола со стеклянной поверхностью. Работа с материалами и участие в сборке общей сцены.",
+      "tools": [
+        "Blender",
+        "Cycles"
+      ]
     },
     {
       "id": "stranger-room",
@@ -388,9 +403,12 @@ window.QIDI_CONTENT = {
       ],
       "year": "",
       "status": "В процессе",
-      "tools": [],
-      "summary": "Три кадра комнаты с гирляндой и радиоприёмником.",
-      "description": "",
+      "tools": [
+        "Blender",
+        "Cycles"
+      ],
+      "summary": "Атмосферная 3D-сцена и анимация, вдохновлённые сериалом «Очень странные дела».",
+      "description": "Разработка стилизованного интерьера в эстетике Изнанки. Проект объединяет моделирование окружения, работу с материалами, атмосферным освещением, анимацией объектов и системами частиц.\n\nОсновная идея — последовательное формирование пространства через анимацию элементов интерьера.",
       "cover_url": "assets/media/stranger-room/cover.webp",
       "media": [
         {
@@ -427,10 +445,12 @@ window.QIDI_CONTENT = {
       "year": "",
       "status": "В процессе",
       "tools": [
-        "Unity"
+        "Blender",
+        "Unity",
+        "C#"
       ],
-      "summary": "Стеллажи, коробки и стол с лампой в заводском помещении.",
-      "description": "",
+      "summary": "Разработка интерактивного игрового окружения в индустриальной стилистике.",
+      "description": "Командная разработка игрового проекта на Unity. Создание и подготовка 3D-окружения в Blender, сборка игровой сцены, реализация интерактивных объектов и игровых механик.\n\nВ дальнейшем проект будет дополнен рендерами и видеодемонстрацией игрового процесса.",
       "cover_url": "assets/media/old-factory/cover.webp",
       "media": [
         {
@@ -475,36 +495,6 @@ window.QIDI_CONTENT = {
       "cover_height": 473
     },
     {
-      "id": "lighthouse",
-      "title": "Low-poly маяк",
-      "brand": "qidivs",
-      "category": "3d",
-      "extra_categories": [],
-      "year": "2025",
-      "status": "",
-      "tools": [],
-      "summary": "Маяк на скалистом острове в двух ракурсах.",
-      "description": "",
-      "cover_url": "assets/media/lighthouse/cover.webp",
-      "media": [
-        {
-          "type": "image",
-          "url": "assets/media/lighthouse/01.webp",
-          "width": 1920,
-          "height": 1080
-        },
-        {
-          "type": "image",
-          "url": "assets/media/lighthouse/02.webp",
-          "width": 1920,
-          "height": 1080
-        }
-      ],
-      "published": true,
-      "cover_width": 840,
-      "cover_height": 473
-    },
-    {
       "id": "canister",
       "title": "Канистра",
       "brand": "qidivs",
@@ -512,9 +502,13 @@ window.QIDI_CONTENT = {
       "extra_categories": [],
       "year": "2026",
       "status": "",
-      "tools": [],
-      "summary": "Четыре ракурса металлической канистры.",
-      "description": "",
+      "tools": [
+        "Blender",
+        "Substance 3D Painter",
+        "Cycles"
+      ],
+      "summary": "Детализированная 3D-модель канистры с проработкой материалов и следов эксплуатации.",
+      "description": "Создание 3D-модели по референсам с использованием high-poly и low-poly моделирования. Особое внимание уделено текстурированию металла и пластика, проработке царапин, шероховатости и естественных следов износа.",
       "cover_url": "assets/media/canister/cover.webp",
       "media": [
         {
@@ -538,6 +532,39 @@ window.QIDI_CONTENT = {
         {
           "type": "image",
           "url": "assets/media/canister/04.webp",
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "published": true,
+      "cover_width": 840,
+      "cover_height": 473
+    },
+    {
+      "id": "lighthouse",
+      "title": "Low-poly маяк",
+      "brand": "qidivs",
+      "category": "3d",
+      "extra_categories": [],
+      "year": "2025",
+      "status": "",
+      "tools": [
+        "Blender",
+        "Eevee"
+      ],
+      "summary": "Минималистичная low-poly сцена, созданная за 1,5 часа.",
+      "description": "Быстрая разработка стилизованного окружения с использованием простых геометрических форм. Основной акцент — композиция, выразительность силуэтов и естественное освещение.",
+      "cover_url": "assets/media/lighthouse/cover.webp",
+      "media": [
+        {
+          "type": "image",
+          "url": "assets/media/lighthouse/01.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "type": "image",
+          "url": "assets/media/lighthouse/02.webp",
           "width": 1920,
           "height": 1080
         }
@@ -661,6 +688,5 @@ window.QIDI_CONTENT = {
       "cover_width": 640,
       "cover_height": 640
     }
-  ],
-  "showProjectDescriptions": false
+  ]
 };

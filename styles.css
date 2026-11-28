@@ -114,3 +114,55 @@
   }
   .contact {padding: 32px 6%}
 }
+
+.dialog-info {margin: 26px 0 32px; align-items: start}
+.dialog-info h3 {text-transform: uppercase; margin: 0 0 10px}
+.dialog-info p {margin: 0}
+.project-copy {display: grid; gap: 16px; min-width: 0}
+.project-note {color: var(--muted)}
+html:has(dialog[open]) {overflow: hidden; scrollbar-gutter: stable}
+html {scrollbar-gutter: stable}
+.main {background-color: var(--bg)}
+.category-nav button {position: relative}
+.category-nav button::before {
+  content: ''; position: absolute; left: 0; width: 3px; height: 19px;
+  background: var(--accent); opacity: 0; transform: scaleY(.4);
+}
+.category-nav button.active::before {left: 0; opacity: 1; transform: none}
+.about-socials a, .contact p a {
+  background-image: linear-gradient(var(--accent),var(--accent));
+  background-size: 0 1px; background-position: left bottom; background-repeat: no-repeat;
+}
+.about-socials a:is(:hover,:focus-visible), .contact p a:is(:hover,:focus-visible) {
+  background-size: 100% 1px; color: var(--accent);
+}
+.project-card:focus-visible .project-cover {border-color: var(--accent)}
+@media (prefers-reduced-motion: no-preference) {
+  body, .main, .sidebar, .topbar, .intro, .about-column, .contact, .portfolio-switch,
+  .section-index, .dot, .text-brand span, .project-meta, .project-title, .project-summary,
+  .about-column p, .intro-description, .skills span, .project-status {
+    transition: color .35s, background-color .35s, border-color .35s;
+  }
+  button, a, .category-nav button, .mobile-categories button, .switch-button {
+    transition: color .2s, background-color .2s, border-color .2s, transform .2s, background-size .25s;
+  }
+  button:active, .view-work:active {transform: scale(.985)}
+  .category-nav button::before, .project-cover, .project-cover img, .project-cta,
+  .view-work span, .sidebar-bottom a span, .about-socials a span {
+    transition: transform .25s, opacity .22s, color .22s, border-color .22s;
+  }
+  .about-socials a span {display: inline-block}
+  a:is(:hover,:focus-visible) > span[aria-hidden="true"], .sidebar-bottom a:is(:hover,:focus-visible) span,
+  .project-card:focus-visible .project-cta {transform: translate(2px,-2px)}
+  @media (hover:hover) {
+    .project-card:hover .project-cover img {transform: scale(1.03)}
+  }
+  dialog[open] {animation: dialog-in .28s cubic-bezier(.22,1,.36,1)}
+  dialog[open]::backdrop {animation: backdrop-in .28s ease-out}
+  dialog[data-closing]::backdrop {opacity: 0; transition: opacity .25s}
+}
+@keyframes dialog-in {from {opacity: 0; transform: translateY(8px)}}
+@keyframes backdrop-in {from {opacity: 0}}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {scroll-behavior: auto !important; animation: none !important; transition: none !important}
+}
