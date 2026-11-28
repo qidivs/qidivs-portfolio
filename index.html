@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#0b0b0c"/>
+  <meta name="description" content="QIDIVS — 3D, анимация, цифровой дизайн. QIDI — иллюстрация и персонажи. Авторское портфолио."/>
+  <title>QIDIVS — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="icon" type="image/png" href="assets/qds-logo.png"/>
+</head>
+<body class="mode-design">
+<div class="app-shell" id="top">
+  <aside class="sidebar" aria-label="Навигация по проектам">
+    <a class="sidebar-home" href="#top" aria-label="Портфолио — наверх">
+      <span class="sidebar-logo text-brand">qidivs<span>.</span></span>
+      <span class="sidebar-art-logo" aria-hidden="true">qidi<span>✳</span></span>
+    </a>
+    <div class="sidebar-role" id="sidebar-role">3D ARTIST / DIGITAL DESIGNER</div>
+    <div class="sidebar-nav-label">РАБОТЫ <span id="sidebar-count">/ 04</span></div>
+    <nav id="category-nav" class="category-nav" aria-label="Категории портфолио"></nav>
+    <div class="sidebar-bottom">
+      <a href="#about">ОБО МНЕ <span>↗</span></a>
+      <a href="#contact">КОНТАКТЫ <span>↗</span></a>
+      <small>© <span id="sidebar-year"></span> QIDIVS / QIDI</small>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <span class="topbar-eyebrow" id="topbar-eyebrow">SELECTED WORKS / 2024—2026</span>
+      <div class="portfolio-switch" role="group" aria-label="Выбрать направление портфолио">
+        <button type="button" class="switch-button is-active" data-portfolio="qidivs" aria-pressed="true">QIDIVS</button>
+        <button type="button" class="switch-button" data-portfolio="qidi" aria-pressed="false">qqqiiidddiii</button>
+      </div>
+      <a class="topbar-mail" href="mailto:qidi.partner@bk.ru">НАПИСАТЬ <span>↗</span></a>
+    </header>
+    <section class="intro" aria-labelledby="page-heading">
+      <div class="intro-eyebrow"><span class="eyebrow-dot"></span><span id="intro-role">3D ARTIST / DIGITAL DESIGNER</span></div>
+      <div id="intro-brand" class="intro-brand"><span class="text-brand">qidivs<span>.</span></span></div>
+      <h1 id="page-heading">3D, анимация и цифровой дизайн.</h1>
+      <p class="intro-description" id="intro-description">Моделирование, анимация и дизайн.</p>
+      <a href="#works" class="view-work">СМОТРЕТЬ РАБОТЫ <span aria-hidden="true">↘</span></a>
+    </section>
+      <aside class="about-column" id="about">
+        <div class="about-sticky">
+          <div class="section-index">01 / ОБО МНЕ</div>
+          <h2>Немного обо мне<span class="dot">.</span></h2>
+          <div class="about-name" id="about-name"></div>
+          <p id="about-text"></p>
+          <div id="about-skills" class="skills"></div>
+          <div class="about-socials" id="about-socials"></div>
+        </div>
+      </aside>
+    <section class="portfolio-body" id="works">
+      <div class="projects-column">
+        <div class="section-heading">
+          <div><div class="section-index">02 / ПОРТФОЛИО</div><h2>Работы<span class="dot">.</span></h2></div>
+          <span id="project-total" class="section-sub">04 ПРОЕКТА</span>
+        </div>
+        <div class="mobile-categories" id="mobile-category-nav"></div>
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+    <section class="contact" id="contact">
+      <div class="section-index">03 / СВЯЗЬ</div>
+      <div class="contact-grid">
+        <div>
+          <h2>Остались<br/>вопросы<span class="dot">?</span></h2>
+          <p>Напишите мне на <a href="mailto:qidi.partner@bk.ru">qidi.partner@bk.ru</a> или отправьте сообщение через форму.</p>
+        </div>
+        <form class="contact-form" id="contact-form" action="https://formsubmit.co/qidi.partner@bk.ru" method="POST">
+          <input type="hidden" name="_subject" value="Новое сообщение с сайта QIDIVS"/>
+          <input type="hidden" name="_template" value="table"/>
+          <input type="hidden" name="_next" id="form-next" value=""/>
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"/>
+          <label>ВАШЕ ИМЯ<input name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Как к вам обращаться?"/></label>
+          <label>EMAIL<input name="email" type="email" autocomplete="email" required maxlength="180" placeholder="name@example.com"/></label>
+          <label>СООБЩЕНИЕ<textarea name="message" rows="4" required maxlength="5000" placeholder="Расскажите о вашем вопросе или проекте..."></textarea></label>
+          <button type="submit" class="send-button">ОТПРАВИТЬ СООБЩЕНИЕ <span aria-hidden="true">↗</span></button>
+          <div class="form-hint">Для отправки используется FormSubmit. Ответ придёт на указанный вами email.</div>
+        </form>
+      </div>
+    </section>
+    <footer><span>QIDIVS × qqqiiidddiii</span><span>MADE TO CREATE.</span><a href="#top">НАВЕРХ ↑</a></footer>
+  </main>
+</div>
+<dialog id="project-dialog" class="project-dialog" aria-labelledby="modal-title">
+  <div class="dialog-bar"><span id="modal-brand">PROJECT / QIDIVS</span><button type="button" id="dialog-close" aria-label="Закрыть проект">✕</button></div>
+  <div id="modal-content"></div>
+</dialog>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
