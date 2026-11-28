@@ -135,6 +135,178 @@ window.QIDI_CONTENT = {
   },
   "projects": [
     {
+      "id": "avatar-env",
+      "title": "Комнаты из Аватара",
+      "brand": "qidivs",
+      "category": "large",
+      "extra_categories": [
+        "3d"
+      ],
+      "year": "2026",
+      "summary": "Общие виды комнат, капсул и рабочих мест, а также детали интерьера.",
+      "cover_url": "assets/media/avatar-env/cover.webp",
+      "media": [
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/01.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/02.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/03.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/04.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/05.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/06.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/07.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/08.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/09.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/10.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/11.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/12.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/13.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/14.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/15.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/16.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/17.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/18.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/19.webp"
+        }
+      ],
+      "published": true
+    },
+    {
+      "id": "orient-express",
+      "title": "Вагон восточного экспресса",
+      "brand": "qidivs",
+      "category": "3d",
+      "extra_categories": [],
+      "year": "2025",
+      "summary": "Интерьер вагона с сервированным столом при дневном и вечернем освещении.",
+      "cover_url": "assets/media/orient-express/cover.webp",
+      "media": [
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/01.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/02.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/03.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/04.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/05.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/06.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/07.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/08.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/09.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/10.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/11.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/12.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/13.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/14.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/15.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/16.webp"
+        },
+        {
+          "type": "image",
+          "url": "assets/media/orient-express/17.webp"
+        }
+      ],
+      "published": true
+    },
+    {
       "id": "canister",
       "title": "Канистра",
       "brand": "qidivs",
