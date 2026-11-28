@@ -26,7 +26,10 @@ window.QIDI_CONTENT = {
         "Procreate",
         "Substance 3D Painter"
       ],
-      "showProjectDescriptions": true
+      "showProjectDescriptions": true,
+      "hiddenCategories": [
+        "ui"
+      ]
     },
     "qidi": {
       "brand": "qidi",
@@ -66,7 +69,10 @@ window.QIDI_CONTENT = {
         "Adobe Illustrator",
         "Blender"
       ],
-      "showProjectDescriptions": false
+      "showProjectDescriptions": false,
+      "hiddenCategories": [
+        "concept"
+      ]
     }
   },
   "categories": {
@@ -168,12 +174,6 @@ window.QIDI_CONTENT = {
         },
         {
           "type": "image",
-          "url": "assets/media/orient-express/05.webp",
-          "width": 1920,
-          "height": 1080
-        },
-        {
-          "type": "image",
           "url": "assets/media/orient-express/06.webp",
           "width": 1920,
           "height": 1080
@@ -228,21 +228,9 @@ window.QIDI_CONTENT = {
         },
         {
           "type": "image",
-          "url": "assets/media/orient-express/15.webp",
-          "width": 1920,
-          "height": 1080
-        },
-        {
-          "type": "image",
           "url": "assets/media/orient-express/16.webp",
           "width": 1920,
           "height": 1080
-        },
-        {
-          "type": "image",
-          "url": "assets/media/orient-express/17.webp",
-          "width": 1080,
-          "height": 1920
         }
       ],
       "published": true,
@@ -282,12 +270,6 @@ window.QIDI_CONTENT = {
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/03.webp",
-          "width": 1920,
-          "height": 1080
-        },
-        {
-          "type": "image",
           "url": "assets/media/avatar-env/04.webp",
           "width": 1920,
           "height": 1080
@@ -318,25 +300,13 @@ window.QIDI_CONTENT = {
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/09.webp",
+          "url": "assets/media/avatar-env/12.webp",
           "width": 1920,
           "height": 1080
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/10.webp",
-          "width": 1080,
-          "height": 1920
-        },
-        {
-          "type": "image",
-          "url": "assets/media/avatar-env/11.webp",
-          "width": 1080,
-          "height": 1920
-        },
-        {
-          "type": "image",
-          "url": "assets/media/avatar-env/12.webp",
+          "url": "assets/media/avatar-env/09.webp",
           "width": 1920,
           "height": 1080
         },
@@ -348,21 +318,9 @@ window.QIDI_CONTENT = {
         },
         {
           "type": "image",
-          "url": "assets/media/avatar-env/14.webp",
-          "width": 1080,
-          "height": 1920
-        },
-        {
-          "type": "image",
           "url": "assets/media/avatar-env/15.webp",
           "width": 1920,
           "height": 1080
-        },
-        {
-          "type": "image",
-          "url": "assets/media/avatar-env/16.webp",
-          "width": 1080,
-          "height": 1920
         },
         {
           "type": "image",
@@ -373,6 +331,30 @@ window.QIDI_CONTENT = {
         {
           "type": "image",
           "url": "assets/media/avatar-env/18.webp",
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/11.webp",
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/14.webp",
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/10.webp",
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "type": "image",
+          "url": "assets/media/avatar-env/16.webp",
           "width": 1080,
           "height": 1920
         },
@@ -395,7 +377,7 @@ window.QIDI_CONTENT = {
     },
     {
       "id": "stranger-room",
-      "title": "Анимация «Очень странные дела»",
+      "title": "Анимация комнаты из сериала «Очень странные дела»",
       "brand": "qidivs",
       "category": "animation",
       "extra_categories": [
@@ -509,7 +491,7 @@ window.QIDI_CONTENT = {
       ],
       "summary": "Детализированная 3D-модель канистры с проработкой материалов и следов эксплуатации.",
       "description": "Создание 3D-модели по референсам с использованием high-poly и low-poly моделирования. Особое внимание уделено текстурированию металла и пластика, проработке царапин, шероховатости и естественных следов износа.",
-      "cover_url": "assets/media/canister/cover.webp",
+      "cover_url": "assets/media/canister/03.webp",
       "media": [
         {
           "type": "image",
@@ -537,8 +519,8 @@ window.QIDI_CONTENT = {
         }
       ],
       "published": true,
-      "cover_width": 840,
-      "cover_height": 473
+      "cover_width": 1920,
+      "cover_height": 1080
     },
     {
       "id": "lighthouse",
