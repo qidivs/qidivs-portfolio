@@ -6,11 +6,15 @@ window.QIDI_CONTENT = {
       "brand": "qidivs",
       "title": "QIDIVS",
       "subtitle": "Digital designer / 2D & 3D artist",
-      "bio": "Занимаюсь 3D-моделированием, анимацией и цифровым дизайном. Учусь на дизайнера в Университете ИТМО. Работаю с окружением, визуализацией, интерактивными сценами и командными проектами.",
+      "bio": "Занимаюсь 3D-моделированием, анимацией и цифровым дизайном. Работаю с окружением, визуализацией, интерактивными сценами и командными проектами.",
       "socials": [
         {
           "label": "Email",
           "url": "mailto:qidi.partner@bk.ru"
+        },
+        {
+          "label": "Telegram",
+          "url": "https://t.me/qidivs"
         }
       ],
       "label": "3D ARTIST / DIGITAL DESIGNER",
@@ -23,14 +27,15 @@ window.QIDI_CONTENT = {
         "Figma",
         "Photoshop",
         "Illustrator",
-        "Procreate"
+        "Procreate",
+        "Substance 3D Painter"
       ]
     },
     "qidi": {
       "brand": "qidi",
       "title": "qqqiiidddiii",
       "subtitle": "Digital illustration / character art",
-      "bio": "Занимаюсь цифровой живописью, иллюстрацией, концепт-артом и 3D. Веду YouTube-канал QIDI, где делюсь процессом рисования, творческими проектами и размышлениями об искусстве.",
+      "bio": "Занимаюсь иллюстрацией, концепт-артами, 3D и веду свой YouTube-канал QIDI, где можно посмотреть различный художественный контент, а также увидеть коллаборации с другими художниками!",
       "socials": [
         {
           "label": "Telegram",
@@ -38,19 +43,15 @@ window.QIDI_CONTENT = {
         },
         {
           "label": "ВКонтакте",
-          "url": "https://vk.com/qidiiii"
+          "url": "https://vk.com/qidiii"
         },
         {
           "label": "YouTube",
-          "url": ""
+          "url": "https://www.youtube.com/@qqqiiidddiii"
         },
         {
           "label": "Boosty",
-          "url": ""
-        },
-        {
-          "label": "Instagram",
-          "url": ""
+          "url": "https://boosty.to/qqqiiidddiii"
         }
       ],
       "label": "DIGITAL ARTIST / ILLUSTRATOR",
@@ -104,19 +105,31 @@ window.QIDI_CONTENT = {
       ],
       [
         "illustration",
-        "Полноценные работы"
+        "Полноценные иллюстрации"
       ],
       [
         "characters",
         "Персонажи"
       ],
       [
-        "sketches",
-        "Скетчи"
+        "portraits",
+        "Портреты"
       ],
       [
         "concept",
         "Концепт-арт"
+      ],
+      [
+        "animation",
+        "Анимация"
+      ],
+      [
+        "lookbook",
+        "Lookbook"
+      ],
+      [
+        "sketches",
+        "Скетчи"
       ]
     ]
   },
@@ -138,7 +151,7 @@ window.QIDI_CONTENT = {
       ],
       "cover_url": "",
       "media": [],
-      "published": true,
+      "published": false,
       "cover_theme": "ocean",
       "cover_title": "AVATAR"
     },
@@ -159,7 +172,7 @@ window.QIDI_CONTENT = {
       ],
       "cover_url": "",
       "media": [],
-      "published": true,
+      "published": false,
       "cover_theme": "crimson",
       "cover_title": "UPSIDE\\nDOWN"
     },
@@ -181,7 +194,7 @@ window.QIDI_CONTENT = {
       ],
       "cover_url": "",
       "media": [],
-      "published": true,
+      "published": false,
       "cover_theme": "steel",
       "cover_title": "ROOM /\\nUNITY"
     },
@@ -190,7 +203,8 @@ window.QIDI_CONTENT = {
       "brand": "qidi",
       "category": "illustration",
       "extra_categories": [
-        "characters"
+        "characters",
+        "portraits"
       ],
       "title": "Purple · Digital Portrait",
       "year": "",
