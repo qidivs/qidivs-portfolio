@@ -87,7 +87,7 @@
     $('#topbar-eyebrow').textContent=profiles[brand].kicker;
     $('#page-heading').textContent=profiles[brand].tagline;
     $('#intro-description').textContent=profiles[brand].description;
-    $('#intro-brand .qds-wordmark').hidden = brand !== 'qidivs';
+    $('#intro-brand .text-brand').hidden = brand !== 'qidivs';
     $('#intro-brand .art-title').hidden = brand !== 'qidi';
     document.querySelectorAll('.switch-button').forEach(b=>{const active=b.dataset.portfolio===brand;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));});
     renderCategories();renderProjects();renderAbout();
