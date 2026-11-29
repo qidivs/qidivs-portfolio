@@ -44,22 +44,30 @@
   const cardSizes = new ResizeObserver(entries => sizeCards(entries.map(entry => entry.target)));
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function observeReveals(entries, observer) {
+  const revealAnimations = new WeakMap();
+  function observeReveals(entries) {
     let delay = 0;
-    for (const {target, isIntersecting} of entries) {
-      if (!isIntersecting) continue;
-      observer.unobserve(target);
-      if (reducedMotion.matches) continue;
-      target.animate(
-        [{opacity: 0, transform: 'translateY(16px)'}, {opacity: 1, transform: 'none'}],
+    for (const entry of entries) {
+      const {target, isIntersecting, intersectionRatio, intersectionRect, rootBounds} = entry;
+      if (!isIntersecting) {
+        revealAnimations.get(target)?.cancel();
+        revealAnimations.delete(target);
+        continue;
+      }
+      if (reducedMotion.matches || intersectionRatio < .05 || revealAnimations.has(target)) continue;
+      const entersAbove = rootBounds && intersectionRect.top < rootBounds.top + 1;
+      const offset = Math.min(16, intersectionRect.height / 2) * (entersAbove ? -1 : 1);
+      const animation = target.animate(
+        [{opacity: 0, transform: `translateY(${offset}px)`}, {opacity: 1, transform: 'none'}],
         {duration: 520, delay, fill: 'backwards', easing: 'cubic-bezier(.22,1,.36,1)'}
       );
+      revealAnimations.set(target, animation);
       delay = Math.min(delay + 65, 260);
     }
   }
-  const cardReveals = new IntersectionObserver(observeReveals);
-  const galleryReveals = new IntersectionObserver(observeReveals);
-  const sectionReveals = new IntersectionObserver(observeReveals);
+  const cardReveals = new IntersectionObserver(observeReveals, {threshold: [0, .05]});
+  const galleryReveals = new IntersectionObserver(observeReveals, {threshold: [0, .05]});
+  const sectionReveals = new IntersectionObserver(observeReveals, {threshold: [0, .05]});
 
   function projectMeta(p) {
     const category = esc(categoryLabel(p.brand, p.category));
@@ -122,7 +130,11 @@
     renderCategories();renderProjects();renderAbout();
     sectionReveals.disconnect();
     document.querySelectorAll('.intro > *, .about-sticky > *, .section-heading, .contact > *')
-      .forEach(element => sectionReveals.observe(element));
+      .forEach(element => {
+        revealAnimations.get(element)?.cancel();
+        revealAnimations.delete(element);
+        sectionReveals.observe(element);
+      });
     // URL changes make the portfolio mode shareable and work on refresh
     if(resetHash){ const u=new URL(location.href);u.searchParams.set('portfolio',brand);history.replaceState(null,'',u.pathname+u.search+u.hash); }
   }
