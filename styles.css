@@ -55,7 +55,16 @@
   color: #09090b;
   font-weight: 800;
 }
-.projects-grid:has(.empty-state) {grid-auto-rows: auto}
+.project-group-title {
+  margin: 0 0 20px;
+  font-size: clamp(24px, 2.5vw, 36px);
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+.projects-grid + .project-group-title {margin-top: 32px}
+@media (min-width: 1051px) {
+  .mode-art .hero-study {inset-inline-end: -40px}
+}
 .project-cover {
   position: relative;
   overflow: hidden;
