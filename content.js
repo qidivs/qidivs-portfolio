@@ -56,7 +56,7 @@ window.QIDI_CONTENT = {
       ],
       "label": "DIGITAL ARTIST / ILLUSTRATOR",
       "kicker": "ILLUSTRATION ARCHIVE / QIDI",
-      "tagline": "Иллюстрации и персонажи.",
+      "tagline": "Иллюстрации и персонажи",
       "description": "Всё, что хочется сохранить.",
       "skills": [
         "Digital painting",
@@ -69,10 +69,7 @@ window.QIDI_CONTENT = {
         "Adobe Illustrator",
         "Blender"
       ],
-      "showProjectDescriptions": false,
-      "hiddenCategories": [
-        "concept"
-      ]
+      "showProjectDescriptions": false
     }
   },
   "categories": {
@@ -108,32 +105,12 @@ window.QIDI_CONTENT = {
         "Все работы"
       ],
       [
-        "illustration",
-        "Полноценные иллюстрации"
-      ],
-      [
         "characters",
         "Персонажи"
       ],
       [
-        "portraits",
-        "Портреты"
-      ],
-      [
-        "concept",
-        "Концепт-арт"
-      ],
-      [
-        "animation",
-        "Анимация"
-      ],
-      [
-        "lookbook",
-        "Lookbook"
-      ],
-      [
-        "sketches",
-        "Скетчи"
+        "assets",
+        "2D-ассеты"
       ]
     ]
   },
@@ -559,10 +536,8 @@ window.QIDI_CONTENT = {
       "id": "lookbook",
       "title": "Lookbook",
       "brand": "qidi",
-      "category": "lookbook",
-      "extra_categories": [
-        "characters"
-      ],
+      "category": "characters",
+      "extra_categories": [],
       "year": "",
       "status": "",
       "tools": [],
@@ -585,7 +560,7 @@ window.QIDI_CONTENT = {
       "id": "location",
       "title": "2D-Локация",
       "brand": "qidi",
-      "category": "illustration",
+      "category": "assets",
       "extra_categories": [],
       "year": "",
       "status": "",
@@ -609,11 +584,8 @@ window.QIDI_CONTENT = {
       "id": "qidi-portrait",
       "title": "Портреты",
       "brand": "qidi",
-      "category": "portraits",
-      "extra_categories": [
-        "characters",
-        "illustration"
-      ],
+      "category": "characters",
+      "extra_categories": [],
       "year": "",
       "status": "",
       "tools": [],
@@ -648,10 +620,8 @@ window.QIDI_CONTENT = {
       "id": "animated-portrait",
       "title": "2D-Анимация",
       "brand": "qidi",
-      "category": "animation",
-      "extra_categories": [
-        "portraits"
-      ],
+      "category": "characters",
+      "extra_categories": [],
       "year": "",
       "status": "",
       "tools": [],

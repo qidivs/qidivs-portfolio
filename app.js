@@ -36,7 +36,8 @@
   }
   const grid = $('#projects-grid');
   function sizeCards(cards) {
-    const gap = parseFloat(getComputedStyle(grid).columnGap);
+    if (!cards.length) return;
+    const gap = parseFloat(getComputedStyle(cards[0].parentElement).columnGap);
     // The grid uses 1px rows so each card can reserve its own height and gutter.
     const spans = cards.map(card => Math.ceil(card.getBoundingClientRect().height + gap));
     cards.forEach((card, index) => { card.style.gridRowEnd = 'span ' + spans[index]; });
@@ -80,16 +81,52 @@
     return width > 0 && height > 0 ? `width="${Number(width)}" height="${Number(height)}"` : '';
   }
 
+  function projectGroups(list) {
+    if (state.brand !== 'qidivs') return [['', list]];
+    const ongoing = [];
+    const years = new Map();
+    const undated = [];
+    for (const project of list) {
+      if (project.status === 'В процессе') {
+        ongoing.push(project);
+        continue;
+      }
+      const year = String(project.year || project.date?.slice(0, 4) || '');
+      if (!year) {
+        undated.push(project);
+        continue;
+      }
+      if (!years.has(year)) years.set(year, []);
+      years.get(year).push(project);
+    }
+    const groups = [];
+    if (ongoing.length) groups.push(['В процессе', ongoing]);
+    for (const year of [...years.keys()].sort((a, b) => Number(b) - Number(a))) {
+      const items = years.get(year);
+      // Keep year-only entries in their original slots.
+      const dated = items.filter(item => item.date).sort((a, b) => b.date.localeCompare(a.date));
+      let index = 0;
+      groups.push([year, items.map(item => item.date ? dated[index++] : item)]);
+    }
+    if (undated.length) groups.push(['Без даты', undated]);
+    return groups;
+  }
+
+  function projectCard(p, i) {
+    const img=safeURL(p.cover_url);
+    const placeholder=`<div class="placeholder"><span>${state.brand==='qidivs'?'PROJECT / '+String(i+1).padStart(2,'0'):'ART / '+String(i+1).padStart(2,'0')}</span><strong>${esc((p.cover_title||p.title).replace(/\\n/g,'\n'))}</strong></div>`;
+    const cover=img?`<img src="${esc(img)}" alt="${esc(p.title)}" ${imageSize(p.cover_width,p.cover_height)} loading="lazy" class="${/wordmark\.svg/.test(img)?'is-logo':''}"/><template>${placeholder}</template>`:placeholder;
+    return `<button type="button" class="project-card" data-id="${esc(p.id)}" aria-label="Открыть проект ${esc(p.title)}"><div class="project-cover" data-theme="${esc(p.cover_theme||'steel')}">${cover}</div><div class="project-title-row"><span class="project-title">${esc(p.title)}</span><span class="project-cta">↗</span></div>${profiles[p.brand].showProjectDescriptions && p.summary ? `<p class="project-summary">${esc(p.summary)}</p>` : ''}<p class="project-meta">${projectMeta(p)}</p></button>`;
+  }
+
   function renderProjects(){
     cardSizes.disconnect();
     cardReveals.disconnect();
     const list=visible();
     $('#project-total').textContent=list.length+' '+(list.length===1?'ПРОЕКТ':list.length>=2&&list.length<=4?'ПРОЕКТА':'ПРОЕКТОВ');
-    $('#projects-grid').innerHTML=list.length?list.map((p,i)=>{
-      const img=safeURL(p.cover_url);
-      const placeholder=`<div class="placeholder"><span>${state.brand==='qidivs'?'PROJECT / '+String(i+1).padStart(2,'0'):'ART / '+String(i+1).padStart(2,'0')}</span><strong>${esc((p.cover_title||p.title).replace(/\\n/g,'\n'))}</strong></div>`;
-      const cover=img?`<img src="${esc(img)}" alt="${esc(p.title)}" ${imageSize(p.cover_width,p.cover_height)} loading="lazy" class="${/wordmark\.svg/.test(img)?'is-logo':''}"/><template>${placeholder}</template>`:placeholder;
-      return `<button type="button" class="project-card" data-id="${esc(p.id)}" aria-label="Открыть проект ${esc(p.title)}"><div class="project-cover" data-theme="${esc(p.cover_theme||'steel')}">${cover}</div><div class="project-title-row"><span class="project-title">${esc(p.title)}</span><span class="project-cta">↗</span></div>${profiles[p.brand].showProjectDescriptions && p.summary ? `<p class="project-summary">${esc(p.summary)}</p>` : ''}<p class="project-meta">${projectMeta(p)}</p></button>`;
+    grid.innerHTML = list.length ? projectGroups(list).map(([label, items]) => {
+      const heading = label ? `<h3 class="project-group-title">${esc(label)}</h3>` : '';
+      return `${heading}<div class="projects-grid">${items.map(projectCard).join('')}</div>`;
     }).join(''):'<div class="empty-state">Здесь пока нет опубликованных работ.</div>';
     $('#projects-grid').querySelectorAll('.project-cover img').forEach(img=>{
       const showPlaceholder=()=>{
@@ -99,6 +136,7 @@
       if(img.complete && !img.naturalWidth) showPlaceholder();
     });
     const cards = Array.from(grid.querySelectorAll('.project-card'));
+    grid.querySelectorAll('.project-group-title').forEach(title => cardReveals.observe(title));
     sizeCards(cards);
     cards.forEach(card=>{
       cardSizes.observe(card);
@@ -182,7 +220,7 @@
     $('#modal-content').innerHTML = `
       <article class="dialog-content">
         <div class="section-index">${projectMeta(p)}</div>
-        <h2 id="modal-title">${esc(p.title)}<span class="dot">.</span></h2>
+        <h2 id="modal-title">${esc(p.title)}</h2>
         ${details}
         ${media.length ? `<div class="dialog-gallery">${galleryHTML(media)}</div>` : ''}
       </article>`;
