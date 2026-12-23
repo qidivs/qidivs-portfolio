@@ -12,14 +12,26 @@
   const state = {brand: 'qidivs', category: 'all'};
   const profiles = data.profiles;
   const projects = data.projects;
-  const visible = () => projects.filter(p=>p.published!==false && p.brand===state.brand && (state.category==='all'||p.category===state.category||(p.extra_categories||[]).includes(state.category)));
   const categoryLabel = (brand,category) => (data.categories[brand].find(c=>c[0]===category)||[category,category])[1];
-  const count = cat => projects.filter(p=>p.published!==false && p.brand===state.brand && (cat==='all'||p.category===cat||(p.extra_categories||[]).includes(cat))).length;
+  const filters = new Map();
 
   function renderCategories(){
+    filters.clear();
+    const published = projects.filter(p => p.brand === state.brand && p.published !== false);
+    if (state.brand === 'qidivs') {
+      const groups = projectGroups(published);
+      filters.set('all', groups.flatMap(([, items]) => items));
+      for (const [label, items] of groups) filters.set(label, items);
+    } else {
+      filters.set('all', published);
+      for (const [key] of data.categories[state.brand]) {
+        if (key === 'all' || profiles[state.brand].hiddenCategories?.includes(key)) continue;
+        filters.set(key, published.filter(p => p.category === key || p.extra_categories?.includes(key)));
+      }
+    }
+    const count = key => filters.get(key).length;
+    const categories = Array.from(filters.keys(), key => [key, categoryLabel(state.brand, key)]);
     $('#sidebar-count').textContent = '/ ' + String(count('all')).padStart(2,'0');
-    const hidden = profiles[state.brand].hiddenCategories || [];
-    const categories = data.categories[state.brand].filter(([key]) => !hidden.includes(key));
     for (const [selector,isSide] of [['#category-nav',true],['#mobile-category-nav',false]]) {
       $(selector).innerHTML = categories.map(([key,title])=>`<button type="button" class="${key===state.category?'active':''}" data-cat="${esc(key)}" aria-pressed="${key===state.category}">${esc(title)} ${isSide?`<span class="nav-count">${String(count(key)).padStart(2,'0')}</span>`:''}</button>`).join('');
       $(selector).querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
@@ -82,7 +94,6 @@
   }
 
   function projectGroups(list) {
-    if (state.brand !== 'qidivs') return [['', list]];
     const ongoing = [];
     const years = new Map();
     const undated = [];
@@ -122,12 +133,11 @@
   function renderProjects(){
     cardSizes.disconnect();
     cardReveals.disconnect();
-    const list=visible();
+    const list = filters.get(state.category);
     $('#project-total').textContent=list.length+' '+(list.length===1?'ПРОЕКТ':list.length>=2&&list.length<=4?'ПРОЕКТА':'ПРОЕКТОВ');
-    grid.innerHTML = list.length ? projectGroups(list).map(([label, items]) => {
-      const heading = label ? `<h3 class="project-group-title">${esc(label)}</h3>` : '';
-      return `${heading}<div class="projects-grid">${items.map(projectCard).join('')}</div>`;
-    }).join(''):'<div class="empty-state">Здесь пока нет опубликованных работ.</div>';
+    grid.innerHTML = list.length
+      ? `<div class="projects-grid">${list.map(projectCard).join('')}</div>`
+      : '<div class="empty-state">Здесь пока нет опубликованных работ.</div>';
     $('#projects-grid').querySelectorAll('.project-cover img').forEach(img=>{
       const showPlaceholder=()=>{
         if(img.isConnected) img.replaceWith(img.nextElementSibling.content);
@@ -136,7 +146,6 @@
       if(img.complete && !img.naturalWidth) showPlaceholder();
     });
     const cards = Array.from(grid.querySelectorAll('.project-card'));
-    grid.querySelectorAll('.project-group-title').forEach(title => cardReveals.observe(title));
     sizeCards(cards);
     cards.forEach(card=>{
       cardSizes.observe(card);

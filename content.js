@@ -91,12 +91,8 @@ window.QIDI_CONTENT = {
         "UX/UI дизайн"
       ],
       [
-        "large",
-        "Большие проекты"
-      ],
-      [
-        "engines",
-        "Игровые движки"
+        "unity",
+        "Unity"
       ]
     ],
     "qidi": [
@@ -225,10 +221,8 @@ window.QIDI_CONTENT = {
       "id": "avatar-env",
       "title": "Комнаты из Аватара",
       "brand": "qidivs",
-      "category": "large",
-      "extra_categories": [
-        "3d"
-      ],
+      "category": "3d",
+      "extra_categories": [],
       "year": "2026",
       "summary": "Командный проект по воссозданию интерьеров из фильма «Аватар».",
       "cover_url": "assets/media/avatar-env/cover.webp",
@@ -397,7 +391,7 @@ window.QIDI_CONTENT = {
       "id": "old-factory",
       "title": "Старый завод",
       "brand": "qidivs",
-      "category": "engines",
+      "category": "unity",
       "extra_categories": [
         "3d"
       ],
@@ -582,29 +576,65 @@ window.QIDI_CONTENT = {
     },
     {
       "id": "qidi-portrait",
-      "title": "Портреты",
+      "title": "Портрет 1",
       "brand": "qidi",
       "category": "characters",
       "extra_categories": [],
       "year": "",
       "status": "",
       "tools": [],
-      "summary": "Три цветных портрета.",
+      "summary": "",
       "description": "",
-      "cover_url": "assets/media/qidi-portrait/cover.webp",
+      "cover_url": "assets/media/qidi-portrait/01.webp",
       "media": [
         {
           "type": "image",
           "url": "assets/media/qidi-portrait/01.webp",
           "width": 905,
           "height": 1280
-        },
+        }
+      ],
+      "published": true,
+      "cover_width": 905,
+      "cover_height": 1280
+    },
+    {
+      "id": "qidi-portrait-2",
+      "title": "Портрет 2",
+      "brand": "qidi",
+      "category": "characters",
+      "extra_categories": [],
+      "year": "",
+      "status": "",
+      "tools": [],
+      "summary": "",
+      "description": "",
+      "cover_url": "assets/media/qidi-portrait/02.webp",
+      "media": [
         {
           "type": "image",
           "url": "assets/media/qidi-portrait/02.webp",
           "width": 2048,
           "height": 2048
-        },
+        }
+      ],
+      "published": true,
+      "cover_width": 2048,
+      "cover_height": 2048
+    },
+    {
+      "id": "qidi-portrait-3",
+      "title": "Портрет 3",
+      "brand": "qidi",
+      "category": "characters",
+      "extra_categories": [],
+      "year": "",
+      "status": "",
+      "tools": [],
+      "summary": "",
+      "description": "",
+      "cover_url": "assets/media/qidi-portrait/03.webp",
+      "media": [
         {
           "type": "image",
           "url": "assets/media/qidi-portrait/03.webp",
@@ -613,8 +643,8 @@ window.QIDI_CONTENT = {
         }
       ],
       "published": true,
-      "cover_width": 594,
-      "cover_height": 840
+      "cover_width": 2048,
+      "cover_height": 2048
     },
     {
       "id": "animated-portrait",
